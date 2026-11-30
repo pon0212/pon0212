@@ -567,40 +567,54 @@ def generate_footer_3d() -> str:
 
 
 def generate_projects_3d() -> str:
-    """3D isometric project showcase wall featuring pon0212's repositories."""
-    W, H = 960, 270
+    """3D isometric holographic project showcase wall for pon0212's repositories."""
+    W, H = 960, 310
     projects = [
-        ("KoreaGameWeek2026", "C#", "pink", 150, 118, 0.0),
-        ("HUIT-DRL", "TypeScript", "purple", 370, 118, 0.4),
-        ("V-Travel", "C#", "cyan", 590, 118, 0.8),
-        ("QLTour", "Python", "pink", 810, 118, 1.2),
-        ("DO_AN_CTDL-GT", "C++", "purple", 260, 208, 0.6),
-        ("LTM", "C#", "cyan", 480, 208, 1.0),
-        ("IOT", "C / Makefile", "pink", 700, 208, 1.4),
+        ("KoreaGameWeek2026", "C#", "pink", 145, 132, 0.0),
+        ("HUIT-DRL", "TypeScript", "purple", 368, 132, 0.7),
+        ("V-Travel", "C#", "cyan", 592, 132, 1.4),
+        ("QLTour", "Python", "pink", 815, 132, 2.1),
+        ("DO_AN_CTDL-GT", "C++", "purple", 256, 250, 2.8),
+        ("LTM", "C#", "cyan", 480, 250, 3.5),
+        ("IOT", "C / Makefile", "pink", 704, 250, 4.2),
     ]
 
     cards = []
-    for name, lang, scheme, cx, cy, delay in projects:
+    for idx, (name, lang, scheme, cx, cy, delay) in enumerate(projects):
         accent = PINK_MAIN if scheme == "pink" else (PURPLE if scheme == "purple" else CYAN)
-        # Isometric mini-platform + glowing screen card
-        pedestal = draw_iso_box(0, 0, 0, 44, 28, 10, cx, cy + 12, "dark", with_shadow=True)
-        top_cap = draw_iso_box(0, 0, 10, 38, 22, 6, cx, cy + 12, scheme)
+        # 3D isometric pedestal cleanly below the card
+        pedestal = (
+            draw_iso_box(0, 0, 0, 42, 26, 8, cx, cy + 16, "dark", with_shadow=True)
+            + draw_iso_box(0, 0, 8, 30, 18, 6, cx, cy + 16, scheme)
+        )
+        # Hologram projection beam between pedestal and floating card
+        beam = (
+            f'<polygon points="{cx - 14},{cy + 4} {cx + 14},{cy + 4} {cx + 68},{cy - 18} {cx - 68},{cy - 18}" '
+            f'fill="{accent}" fill-opacity="0.10"/>'
+        )
+        # Floating glassmorphic card cleanly above the pedestal (no overlap)
+        card_y = cy - 72
         cards.append(
             f'<g>'
-            f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="{delay}s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-            f'  {pedestal}{top_cap}'
-            f'  <rect x="{cx - 88}" y="{cy - 44}" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.65" stroke-width="1.2"/>'
-            f'  <circle cx="{cx - 72}" cy="{cy - 28}" r="3.5" fill="{accent}" filter="url(#softGlow)">'
-            f'    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="{delay}s" repeatCount="indefinite"/>'
-            f'  </circle>'
-            f'  <text x="{cx - 62}" y="{cy - 24}" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="{TEXT_PRIMARY}">{name}</text>'
-            f'  <text x="{cx - 62}" y="{cy - 9}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="{accent}">{lang}</text>'
+            f'  {pedestal}'
+            f'  <g>'
+            f'    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="{delay * 0.4:.1f}s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+            f'    {beam}'
+            f'    <rect x="{cx - 90}" y="{card_y}" width="180" height="54" rx="11" fill="#0F1420" stroke="{accent}" stroke-opacity="0.65" stroke-width="1.2"/>'
+            f'    <rect x="{cx - 90}" y="{card_y}" width="180" height="3.5" rx="2" fill="{accent}"/>'
+            f'    <circle cx="{cx - 75}" cy="{card_y + 19}" r="3.5" fill="{accent}" filter="url(#softGlow)">'
+            f'      <animate attributeName="opacity" values="1;0.3;1" dur="2.1s" begin="{delay * 0.4:.1f}s" repeatCount="indefinite"/>'
+            f'    </circle>'
+            f'    <text x="{cx - 64}" y="{card_y + 23}" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="{TEXT_PRIMARY}">{name}</text>'
+            f'    <rect x="{cx - 64}" y="{card_y + 31}" width="{max(38, len(lang) * 7 + 14)}" height="16" rx="8" fill="{accent}" fill-opacity="0.16" stroke="{accent}" stroke-opacity="0.4" stroke-width="0.7"/>'
+            f'    <text x="{cx - 57}" y="{card_y + 42}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="{accent}">{lang}</text>'
+            f'  </g>'
             f'</g>'
         )
 
     body = f"""
-  <ellipse cx="480" cy="145" rx="390" ry="95" fill="url(#pinkGlow)"/>
-  <text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2.2">FEATURED PROJECTS · 3D SHOWCASE</text>
+  <ellipse cx="480" cy="165" rx="400" ry="110" fill="url(#pinkGlow)"/>
+  <text x="480" y="32" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2.2">FEATURED PROJECTS · 3D HOLOGRAPHIC SHOWCASE</text>
   {''.join(cards)}
 </svg>
 """
