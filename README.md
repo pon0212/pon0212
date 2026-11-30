@@ -113,7 +113,7 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 
 <!-- FOOTER -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:F472B6,40:DB2777,80:BE185D,100:9D174D&height=120&section=footer&text=Thank%20you%20for%20visiting!&fontSize=18&fontAlignY=65&fontColor=ffffff&animation=twinkling" width="100%" alt="pon0212 Footer"/>
+  <img width="100%" src="./assets/footer-3d.svg" alt="Break to understand. Build to protect. — pon0212" />
 </p>
 
 <p align="right">

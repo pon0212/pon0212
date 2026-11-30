@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" width="960" height="170" role="img" aria-label="pon0212 3D Footer">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#13111C"/>
+      <stop offset="100%" stop-color="#1A1025"/>
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pinkText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBCFE8"/>
+      <stop offset="50%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+  <rect width="960" height="170" rx="16" fill="url(#bgGrad)" stroke="#2D1B36" stroke-width="1.2"/>
+
+  <ellipse cx="480" cy="95" rx="340" ry="65" fill="url(#pinkGlow)"/>
+  <path d="M 0,132 Q 240,108 480,126 T 960,118 L 960,170 L 0,170 Z" fill="#DB2777" fill-opacity="0.16"/>
+  <path d="M 0,142 Q 240,122 480,138 T 960,130" fill="none" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="72.48,82.0 95.0,95.0 95.0,131.0 72.48,118.0" fill="#F472B6"/><polygon points="95.0,95.0 117.52,82.0 117.52,118.0 95.0,131.0" fill="#DB2777"/><polygon points="95.0,69.0 117.52,82.0 95.0,95.0 72.48,82.0" fill="#FBCFE8"/></g>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="96.73,120.0 112.32,129.0 112.32,151.0 96.73,142.0" fill="#A855F7"/><polygon points="112.32,129.0 127.91,120.0 127.91,142.0 112.32,151.0" fill="#6B21A8"/><polygon points="112.32,111.0 127.91,120.0 112.32,129.0 96.73,120.0" fill="#D8B4FE"/></g></g>
+  <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.0s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="842.48,82.0 865.0,95.0 865.0,131.0 842.48,118.0" fill="#22D3EE"/><polygon points="865.0,95.0 887.52,82.0 887.52,118.0 865.0,131.0" fill="#0E7490"/><polygon points="865.0,69.0 887.52,82.0 865.0,95.0 842.48,82.0" fill="#A5F3FC"/></g>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="807.84,86.0 823.43,95.0 823.43,117.0 807.84,108.0" fill="#F472B6"/><polygon points="823.43,95.0 839.02,86.0 839.02,108.0 823.43,117.0" fill="#DB2777"/><polygon points="823.43,77.0 839.02,86.0 823.43,95.0 807.84,86.0" fill="#FBCFE8"/></g></g>
+
+  <g text-anchor="middle">
+    <text x="480" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#F472B6" letter-spacing="2.5">APPSEC · SECURE CODING · PENTESTING</text>
+    <text x="480" y="92" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
+    <text x="480" y="122" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#94A3B8">Nguyễn Thị Phương Nhung · @pon0212 · Always learning, always securing</text>
+  </g>
+</svg>

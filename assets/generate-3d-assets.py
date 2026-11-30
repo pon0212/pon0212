@@ -356,12 +356,51 @@ def generate_stack_orbit_3d() -> str:
     return svg_header(W, H, "Tech Stack 3D Orbit") + body
 
 
+def generate_footer_3d() -> str:
+    """3D isometric cyber-horizon footer card with AppSec tagline."""
+    W, H = 960, 170
+
+    # Decorative 3D cubes on left & right sides
+    left_cubes = (
+        f'<g>'
+        f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+        f'  {draw_iso_box(0, 0, 0, 26, 26, 36, 95, 118, PINK_LIGHT, PINK_MAIN, PINK_DEEP)}'
+        f'  {draw_iso_box(34, 14, 0, 18, 18, 22, 95, 118, "#D8B4FE", PURPLE, "#6B21A8")}'
+        f'</g>'
+    )
+    right_cubes = (
+        f'<g>'
+        f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.0s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+        f'  {draw_iso_box(0, 0, 0, 26, 26, 36, 865, 118, "#A5F3FC", CYAN, "#0E7490")}'
+        f'  {draw_iso_box(-34, 14, 0, 18, 18, 22, 865, 118, PINK_LIGHT, PINK_MAIN, PINK_DEEP)}'
+        f'</g>'
+    )
+
+    body = f"""
+  <ellipse cx="480" cy="95" rx="340" ry="65" fill="url(#pinkGlow)"/>
+  <path d="M 0,132 Q 240,108 480,126 T 960,118 L 960,170 L 0,170 Z" fill="{PINK_DEEP}" fill-opacity="0.16"/>
+  <path d="M 0,142 Q 240,122 480,138 T 960,130" fill="none" stroke="{PINK_MAIN}" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  {left_cubes}
+  {right_cubes}
+
+  <g text-anchor="middle">
+    <text x="480" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="{PINK_MAIN}" letter-spacing="2.5">APPSEC · SECURE CODING · PENTESTING</text>
+    <text x="480" y="92" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
+    <text x="480" y="122" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="{TEXT_MUTED}">Nguyễn Thị Phương Nhung · @pon0212 · Always learning, always securing</text>
+  </g>
+</svg>
+"""
+    return svg_header(W, H, "pon0212 3D Footer") + body
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     files = {
         "hero-3d.svg": generate_hero_3d(),
         "security-loop-3d.svg": generate_security_loop_3d(),
         "stack-orbit-3d.svg": generate_stack_orbit_3d(),
+        "footer-3d.svg": generate_footer_3d(),
     }
     for name, content in files.items():
         path = OUT_DIR / name
