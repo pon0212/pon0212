@@ -56,8 +56,7 @@ def iso_project(x: float, y: float, z: float, ox: float, oy: float) -> tuple[flo
     return round(ox + (x - y) * cos30, 2), round(oy + (x + y) * sin30 - z, 2)
 
 
-def draw_iso_bar(cx: float, cy: float, w: float, d: float, h: float, ox: float, oy: float, colors: tuple[str, str, str]) -> str:
-    top_c, left_c, right_c = colors
+def draw_iso_bar(cx: float, cy: float, w: float, d: float, h: float, ox: float, oy: float, idx: int) -> str:
     hw, hd = w / 2.0, d / 2.0
     t0 = iso_project(cx - hw, cy - hd, h, ox, oy)
     t1 = iso_project(cx + hw, cy - hd, h, ox, oy)
@@ -67,14 +66,21 @@ def draw_iso_bar(cx: float, cy: float, w: float, d: float, h: float, ox: float, 
     b2 = iso_project(cx + hw, cy + hd, 0, ox, oy)
     b3 = iso_project(cx - hw, cy + hd, 0, ox, oy)
 
+    # Ground shadow
+    s0 = iso_project(cx - hw + 3, cy - hd + 3, 0, ox, oy)
+    s1 = iso_project(cx + hw + 3, cy - hd + 3, 0, ox, oy)
+    s2 = iso_project(cx + hw + 3, cy + hd + 3, 0, ox, oy)
+    s3 = iso_project(cx - hw + 3, cy + hd + 3, 0, ox, oy)
+
     def pts(coords: list[tuple[float, float]]) -> str:
         return " ".join(f"{px},{py}" for px, py in coords)
 
     return (
-        f'<g stroke="rgba(255,255,255,0.14)" stroke-width="0.8" stroke-linejoin="round">'
-        f'<polygon points="{pts([t3, t2, b2, b3])}" fill="{left_c}"/>'
-        f'<polygon points="{pts([t2, t1, b1, b2])}" fill="{right_c}"/>'
-        f'<polygon points="{pts([t0, t1, t2, t3])}" fill="{top_c}"/>'
+        f'<polygon points="{pts([s0, s1, s2, s3])}" fill="#05070B" fill-opacity="0.5"/>'
+        f'<g stroke-linejoin="round">'
+        f'<polygon points="{pts([t3, t2, b2, b3])}" fill="url(#barLeft{idx})" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>'
+        f'<polygon points="{pts([t2, t1, b1, b2])}" fill="url(#barRight{idx})" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>'
+        f'<polygon points="{pts([t0, t1, t2, t3])}" fill="url(#barTop{idx})" stroke="rgba(255,255,255,0.4)" stroke-width="0.9"/>'
         f"</g>"
     )
 
@@ -136,16 +142,24 @@ def render_svg(stats: dict) -> str:
 
     bars_svg = []
     legend_svg = []
+    grad_defs = []
     for idx, (lang, pct) in enumerate(langs):
         bar_h = max(24.0, (pct / max_pct) * 125.0)
-        # Position along diagonal-ish row in iso space
         cx = -70 + idx * 38
         cy = 30 - idx * 14
         colors = LANG_PALETTE[idx % len(LANG_PALETTE)]
+        grad_defs.append(
+            f'<linearGradient id="barTop{idx}" x1="0%" y1="0%" x2="100%" y2="100%">'
+            f'<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="100%" stop-color="{colors[0]}"/></linearGradient>'
+            f'<linearGradient id="barLeft{idx}" x1="0%" y1="0%" x2="0%" y2="100%">'
+            f'<stop offset="0%" stop-color="{colors[1]}"/><stop offset="100%" stop-color="{colors[2]}"/></linearGradient>'
+            f'<linearGradient id="barRight{idx}" x1="0%" y1="0%" x2="0%" y2="100%">'
+            f'<stop offset="0%" stop-color="{colors[2]}"/><stop offset="100%" stop-color="#090C12"/></linearGradient>'
+        )
         bars_svg.append(
             f'<g>'
             f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="{3.2 + idx * 0.3:.1f}s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-            f'  {draw_iso_bar(cx, cy, 24, 24, bar_h, ox, oy, colors)}'
+            f'  {draw_iso_bar(cx, cy, 26, 26, bar_h, ox, oy, idx)}'
             f'</g>'
         )
         ly = 88 + idx * 34
@@ -167,6 +181,7 @@ def render_svg(stats: dict) -> str:
       <stop offset="0%" stop-color="{PINK_MAIN}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="{PINK_MAIN}" stop-opacity="0"/>
     </radialGradient>
+    {''.join(grad_defs)}
   </defs>
   <rect width="{W}" height="{H}" rx="16" fill="url(#bgStats)" stroke="#2D1B36" stroke-width="1.2"/>
   <ellipse cx="660" cy="160" rx="220" ry="110" fill="url(#pinkGlowStats)"/>

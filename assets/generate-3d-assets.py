@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
-"""Generate animated 3D isometric SVG assets for pon0212's GitHub Profile README.
+"""Generate high-detail animated 3D isometric SVG assets for pon0212's GitHub Profile README.
 
 Pure Python standard library — no external dependencies required.
 Outputs:
   - assets/hero-3d.svg
   - assets/security-loop-3d.svg
   - assets/stack-orbit-3d.svg
+  - assets/footer-3d.svg
 """
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 
 OUT_DIR = Path(__file__).resolve().parent
 
-# Pink-cyber dark palette matching pon0212's profile
 BG_DARK = "#0D1117"
-BG_CARD = "#131824"
 PINK_LIGHT = "#FBCFE8"
 PINK_MAIN = "#F472B6"
 PINK_DEEP = "#DB2777"
-PINK_DARK = "#9D174D"
 PURPLE = "#A855F7"
 CYAN = "#22D3EE"
 TEXT_PRIMARY = "#F8FAFC"
@@ -37,6 +34,10 @@ def iso_project(x: float, y: float, z: float, ox: float, oy: float, scale: float
     return round(px, 2), round(py, 2)
 
 
+def pts(coords: list[tuple[float, float]]) -> str:
+    return " ".join(f"{px},{py}" for px, py in coords)
+
+
 def iso_cube_paths(
     cx: float,
     cy: float,
@@ -47,28 +48,25 @@ def iso_cube_paths(
     ox: float,
     oy: float,
     scale: float = 1.0,
-) -> tuple[str, str, str]:
-    """Return SVG polygon point strings for (top, left, right) faces of an isometric box."""
+) -> tuple[str, str, str, str]:
+    """Return SVG polygon point strings for (top, left, right, base_shadow) of an isometric box."""
     hw, hd = w / 2.0, d / 2.0
 
-    # Top face corners (z = cz + h)
     t0 = iso_project(cx - hw, cy - hd, cz + h, ox, oy, scale)
     t1 = iso_project(cx + hw, cy - hd, cz + h, ox, oy, scale)
     t2 = iso_project(cx + hw, cy + hd, cz + h, ox, oy, scale)
     t3 = iso_project(cx - hw, cy + hd, cz + h, ox, oy, scale)
 
-    # Bottom face corners visible on left/right (z = cz)
+    b0 = iso_project(cx - hw, cy - hd, cz, ox, oy, scale)
     b1 = iso_project(cx + hw, cy - hd, cz, ox, oy, scale)
     b2 = iso_project(cx + hw, cy + hd, cz, ox, oy, scale)
     b3 = iso_project(cx - hw, cy + hd, cz, ox, oy, scale)
 
-    def pts(coords: list[tuple[float, float]]) -> str:
-        return " ".join(f"{px},{py}" for px, py in coords)
-
     top = pts([t0, t1, t2, t3])
     left = pts([t3, t2, b2, b3])
     right = pts([t2, t1, b1, b2])
-    return top, left, right
+    shadow = pts([b0, b1, b2, b3])
+    return top, left, right, shadow
 
 
 def draw_iso_box(
@@ -80,212 +78,350 @@ def draw_iso_box(
     h: float,
     ox: float,
     oy: float,
-    top_fill: str,
-    left_fill: str,
-    right_fill: str,
-    stroke: str = "rgba(255,255,255,0.12)",
+    scheme: str = "pink",
     scale: float = 1.0,
+    with_shadow: bool = False,
+    neon_rim: bool = True,
 ) -> str:
-    """Render a 3D isometric box as an SVG <g> element."""
-    top, left, right = iso_cube_paths(cx, cy, cz, w, d, h, ox, oy, scale)
+    """Render a gradient-shaded 3D isometric box with optional ground shadow & specular rim."""
+    top, left, right, shadow = iso_cube_paths(cx, cy, cz, w, d, h, ox, oy, scale)
+    rim_colors = {
+        "pink": "#FBCFE8",
+        "purple": "#E9D5FF",
+        "cyan": "#A5F3FC",
+        "dark": "#F472B6",
+        "glass": "#FFFFFF",
+    }
+    rim = rim_colors.get(scheme, "rgba(255,255,255,0.35)")
+    stroke_attr = f'stroke="{rim}" stroke-opacity="0.45" stroke-width="0.9"' if neon_rim else 'stroke="none"'
+
+    shadow_svg = ""
+    if with_shadow:
+        s_top, _, _, _ = iso_cube_paths(cx + 4, cy + 4, 0, w * 1.08, d * 1.08, 0, ox, oy, scale)
+        shadow_svg = f'<polygon points="{s_top}" fill="#05070B" fill-opacity="0.55"/>'
+
     return (
-        f'<g stroke="{stroke}" stroke-width="0.8" stroke-linejoin="round">'
-        f'<polygon points="{left}" fill="{left_fill}"/>'
-        f'<polygon points="{right}" fill="{right_fill}"/>'
-        f'<polygon points="{top}" fill="{top_fill}"/>'
+        f"{shadow_svg}"
+        f'<g stroke-linejoin="round">'
+        f'  <polygon points="{left}" fill="url(#{scheme}Left)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>'
+        f'  <polygon points="{right}" fill="url(#{scheme}Right)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>'
+        f'  <polygon points="{top}" fill="url(#{scheme}Top)" {stroke_attr}/>'
         f"</g>"
     )
 
 
-def svg_header(width: int, height: int, title: str, extra_defs: str = "") -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{title}">
-  <defs>
+def draw_tower_bands(
+    cx: float,
+    cy: float,
+    w: float,
+    d: float,
+    z_levels: list[float],
+    ox: float,
+    oy: float,
+    color: str,
+) -> str:
+    """Draw glowing horizontal LED/window bands along the left and right faces of a tower."""
+    hw, hd = w / 2.0, d / 2.0
+    bands = []
+    for z in z_levels:
+        p_l0 = iso_project(cx - hw + 2, cy + hd, z, ox, oy)
+        p_l1 = iso_project(cx + hw - 2, cy + hd, z, ox, oy)
+        p_r0 = iso_project(cx + hw, cy + hd - 2, z, ox, oy)
+        p_r1 = iso_project(cx + hw, cy - hd + 2, z, ox, oy)
+        bands.append(
+            f'<line x1="{p_l0[0]}" y1="{p_l0[1]}" x2="{p_l1[0]}" y2="{p_l1[1]}" stroke="{color}" stroke-width="1.6" stroke-opacity="0.8" stroke-linecap="round"/>'
+            f'<line x1="{p_r0[0]}" y1="{p_r0[1]}" x2="{p_r1[0]}" y2="{p_r1[1]}" stroke="{color}" stroke-width="1.4" stroke-opacity="0.55" stroke-linecap="round"/>'
+        )
+    return "".join(bands)
+
+
+def shared_defs() -> str:
+    return f"""
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="55%" stop-color="#13111C"/>
-      <stop offset="100%" stop-color="#1A1025"/>
+      <stop offset="0%" stop-color="#090C12"/>
+      <stop offset="50%" stop-color="#110E1A"/>
+      <stop offset="100%" stop-color="#1A0F24"/>
     </linearGradient>
     <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{PINK_MAIN}" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="{PINK_MAIN}" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="{PURPLE}" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="{PINK_MAIN}" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="pinkText" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{PINK_LIGHT}"/>
-      <stop offset="50%" stop-color="{PINK_MAIN}"/>
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="45%" stop-color="{PINK_MAIN}"/>
       <stop offset="100%" stop-color="{PURPLE}"/>
     </linearGradient>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+
+    <!-- 3D Face Shading Gradients -->
+    <linearGradient id="pinkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="55%" stop-color="#F9A8D4"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="pinkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#9D174D"/>
+    </linearGradient>
+    <linearGradient id="pinkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#500724"/>
+    </linearGradient>
+
+    <linearGradient id="purpleTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8FF"/>
+      <stop offset="60%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="purpleLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="purpleRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B21A8"/>
+      <stop offset="100%" stop-color="#3B0764"/>
+    </linearGradient>
+
+    <linearGradient id="cyanTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="60%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cyanLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="cyanRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#155E75"/>
+      <stop offset="100%" stop-color="#083344"/>
+    </linearGradient>
+
+    <linearGradient id="darkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2438"/>
+      <stop offset="100%" stop-color="#191524"/>
+    </linearGradient>
+    <linearGradient id="darkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1626"/>
+      <stop offset="100%" stop-color="#0E0B14"/>
+    </linearGradient>
+    <linearGradient id="darkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#120F1A"/>
+      <stop offset="100%" stop-color="#07050A"/>
+    </linearGradient>
+
+    <linearGradient id="glassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glassLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="glassRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    {extra_defs}
+    """
+
+
+def svg_header(width: int, height: int, title: str) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{title}">
+  <defs>
+    {shared_defs()}
   </defs>
-  <rect width="{width}" height="{height}" rx="16" fill="url(#bgGrad)" stroke="#2D1B36" stroke-width="1.2"/>
+  <rect width="{width}" height="{height}" rx="18" fill="url(#bgGrad)" stroke="#3B1D4A" stroke-width="1.2"/>
 """
 
 
 def generate_hero_3d() -> str:
-    """Isometric cyber-skyline hero banner for Nguyen Thi Phuong Nhung."""
-    W, H = 960, 320
-    ox, oy = 690, 210
+    """High-detail isometric cyber-fortress skyline for Nguyen Thi Phuong Nhung."""
+    W, H = 960, 340
+    ox, oy = 700, 232
 
-    # Grid base
+    # Isometric base platform (two-tier dark plinth)
+    base_platform = (
+        draw_iso_box(0, 0, -14, 210, 210, 10, ox, oy, "dark", neon_rim=True)
+        + draw_iso_box(0, 0, -4, 186, 186, 4, ox, oy, "dark", neon_rim=True)
+    )
+
+    # Fine isometric circuit grid on platform
     grid_lines = []
-    for i in range(-4, 5):
-        p1 = iso_project(i * 28, -112, 0, ox, oy)
-        p2 = iso_project(i * 28, 112, 0, ox, oy)
-        grid_lines.append(f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/>')
-        q1 = iso_project(-112, i * 28, 0, ox, oy)
-        q2 = iso_project(112, i * 28, 0, ox, oy)
-        grid_lines.append(f'<line x1="{q1[0]}" y1="{q1[1]}" x2="{q2[0]}" y2="{q2[1]}" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/>')
+    for i in range(-3, 4):
+        p1 = iso_project(i * 28, -88, 0.5, ox, oy)
+        p2 = iso_project(i * 28, 88, 0.5, ox, oy)
+        grid_lines.append(f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="{PINK_MAIN}" stroke-opacity="0.16" stroke-width="0.9"/>')
+        q1 = iso_project(-88, i * 28, 0.5, ox, oy)
+        q2 = iso_project(88, i * 28, 0.5, ox, oy)
+        grid_lines.append(f'<line x1="{q1[0]}" y1="{q1[1]}" x2="{q2[0]}" y2="{q2[1]}" stroke="{PINK_MAIN}" stroke-opacity="0.16" stroke-width="0.9"/>')
 
-    # Towers: (x, y, w, d, h, color_scheme, bob_amp, dur, delay)
-    # Sorted back-to-front by (x + y) for proper painter's algorithm
+    # Animated data packets along grid lines
+    c1_a, c1_b = iso_project(-84, 28, 1, ox, oy), iso_project(84, 28, 1, ox, oy)
+    c2_a, c2_b = iso_project(28, -84, 1, ox, oy), iso_project(28, 84, 1, ox, oy)
+    grid_pulses = (
+        f'<circle r="2.6" fill="{CYAN}" filter="url(#softGlow)"><animateMotion dur="2.8s" repeatCount="indefinite" path="M {c1_a[0]},{c1_a[1]} L {c1_b[0]},{c1_b[1]}"/></circle>'
+        f'<circle r="2.6" fill="{PINK_LIGHT}" filter="url(#softGlow)"><animateMotion dur="3.4s" repeatCount="indefinite" path="M {c2_a[0]},{c2_a[1]} L {c2_b[0]},{c2_b[1]}"/></circle>'
+    )
+
+    # Towers: (x, y, w, d, h, scheme, bands, amp, dur, delay, is_hero)
     towers = [
-        (-70, -70, 26, 26, 52, "purple", 5, 4.2, 0.0),
-        (-25, -70, 26, 26, 78, "pink", 7, 3.8, 0.5),
-        (20, -65, 24, 24, 46, "cyan", 4, 4.5, 1.0),
-        (-70, -25, 26, 26, 68, "pink", 6, 4.0, 0.3),
-        (-20, -20, 34, 34, 112, "hero", 8, 3.6, 0.8),
-        (30, -20, 26, 26, 62, "purple", 5, 4.1, 1.2),
-        (-65, 25, 24, 24, 42, "cyan", 4, 4.6, 0.4),
-        (-20, 30, 28, 28, 72, "pink", 6, 3.9, 1.5),
-        (30, 30, 26, 26, 54, "purple", 5, 4.3, 0.9),
+        (-62, -62, 28, 28, 56, "purple", [18, 30, 42], 4, 4.4, 0.0, False),
+        (-16, -64, 26, 26, 76, "dark", [20, 34, 48, 62], 5, 3.9, 0.5, False),
+        (34, -60, 26, 26, 48, "cyan", [16, 28, 38], 4, 4.6, 1.1, False),
+        (-64, -14, 28, 28, 72, "dark", [18, 32, 46, 60], 5, 4.1, 0.3, False),
+        (-12, -12, 38, 38, 114, "pink", [24, 42, 60, 78, 96], 7, 3.5, 0.7, True),
+        (40, -14, 28, 28, 64, "purple", [18, 32, 46], 5, 4.2, 1.3, False),
+        (-58, 38, 26, 26, 44, "cyan", [16, 28], 4, 4.5, 0.6, False),
+        (-14, 40, 28, 28, 68, "purple", [18, 32, 48], 5, 3.8, 1.4, False),
+        (38, 38, 26, 26, 52, "dark", [16, 28, 40], 4, 4.3, 0.9, False),
     ]
     towers.sort(key=lambda t: t[0] + t[1])
 
-    palettes = {
-        "hero": (PINK_LIGHT, PINK_MAIN, PINK_DEEP),
-        "pink": ("#F9A8D4", "#EC4899", "#BE185D"),
-        "purple": ("#D8B4FE", "#A855F7", "#6B21A8"),
-        "cyan": ("#A5F3FC", "#06B6D4", "#0E7490"),
-    }
-
     tower_svgs = []
-    for idx, (x, y, w, d, h, scheme, amp, dur, delay) in enumerate(towers):
-        top_c, left_c, right_c = palettes[scheme]
-        box = draw_iso_box(x, y, 0, w, d, h, ox, oy, top_c, left_c, right_c)
-        # Floating cap on the hero tower
+    for x, y, w, d, h, scheme, bands, amp, dur, delay, is_hero in towers:
+        band_col = CYAN if scheme in ("cyan", "dark") else PINK_LIGHT
+        base_box = draw_iso_box(x, y, 0, w, d, h, ox, oy, scheme, with_shadow=True)
+        led_bands = draw_tower_bands(x, y, w, d, bands, ox, oy, band_col)
         cap = ""
-        if scheme == "hero":
-            cap = draw_iso_box(x, y, h + 12, 18, 18, 12, ox, oy, "#FFFFFF", PINK_LIGHT, PINK_MAIN)
+        if is_hero:
+            # Tiered glassmorphic crown + levitating neon crystal
+            crown = draw_iso_box(x, y, h, w - 10, d - 10, 12, ox, oy, "glass")
+            crystal = draw_iso_box(x, y, h + 24, 16, 16, 16, ox, oy, "cyan")
+            cap = (
+                f"{crown}"
+                f'<g><animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>{crystal}</g>'
+            )
+        else:
+            # Thin neon cap rim
+            cap = draw_iso_box(x, y, h, w - 8, d - 8, 4, ox, oy, "glass")
+
         tower_svgs.append(
             f'<g>'
-            f'  <animateTransform attributeName="transform" type="translate" '
-            f'values="0,0; 0,-{amp}; 0,0" dur="{dur}s" begin="{delay}s" repeatCount="indefinite" '
-            f'calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-            f'  {box}{cap}'
+            f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-{amp}; 0,0" dur="{dur}s" begin="{delay}s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+            f'  {base_box}{led_bands}{cap}'
             f'</g>'
         )
 
-    # Stars / particles
-    particles = [
-        (460, 55, 2.2, PINK_LIGHT, 3.1),
-        (520, 95, 1.8, CYAN, 4.0),
-        (845, 70, 2.5, PINK_MAIN, 3.5),
-        (870, 150, 1.6, PURPLE, 4.4),
-        (500, 240, 2.0, PINK_MAIN, 3.8),
-        (830, 255, 2.0, CYAN, 3.3),
+    # Ambient stars
+    stars = [
+        (470, 52, 2.0, PINK_LIGHT, 3.0),
+        (535, 88, 1.7, CYAN, 3.8),
+        (875, 65, 2.3, PINK_MAIN, 3.4),
+        (890, 168, 1.8, PURPLE, 4.2),
+        (510, 265, 1.9, PINK_MAIN, 3.7),
+        (850, 285, 2.1, CYAN, 3.2),
     ]
-    particle_svg = "".join(
-        f'<circle cx="{px}" cy="{py}" r="{r}" fill="{col}" opacity="0.75">'
+    star_svg = "".join(
+        f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="{col}">'
         f'<animate attributeName="opacity" values="0.2;0.95;0.2" dur="{d}s" repeatCount="indefinite"/>'
         f'</circle>'
-        for px, py, r, col, d in particles
+        for sx, sy, r, col, d in stars
     )
 
     body = f"""
-  <ellipse cx="690" cy="180" rx="220" ry="120" fill="url(#pinkGlow)"/>
-  {particle_svg}
+  <ellipse cx="700" cy="185" rx="230" ry="130" fill="url(#pinkGlow)"/>
+  <ellipse cx="780" cy="125" rx="120" ry="70" fill="url(#cyanGlow)"/>
+  {star_svg}
 
   <!-- Left Typography -->
-  <g transform="translate(52, 68)">
-    <rect x="0" y="0" width="214" height="26" rx="13" fill="#1F122B" stroke="{PINK_MAIN}" stroke-opacity="0.55"/>
-    <circle cx="16" cy="13" r="4.5" fill="{PINK_MAIN}">
-      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  <g transform="translate(52, 66)">
+    <rect x="0" y="0" width="224" height="28" rx="14" fill="#1C1028" stroke="{PINK_MAIN}" stroke-opacity="0.6"/>
+    <circle cx="16" cy="14" r="4.5" fill="{PINK_MAIN}" filter="url(#softGlow)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="28" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="{PINK_LIGHT}" font-weight="600">APPSEC &amp; CYBERSECURITY</text>
+    <text x="30" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="{PINK_LIGHT}" font-weight="700" letter-spacing="0.8">APPSEC &amp; CYBERSECURITY</text>
 
-    <text x="0" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="33" font-weight="800" fill="{TEXT_PRIMARY}">Nguyễn Thị</text>
-    <text x="0" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="35" font-weight="800" fill="url(#pinkText)">Phương Nhung</text>
+    <text x="0" y="76" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="35" font-weight="800" fill="{TEXT_PRIMARY}">Nguyễn Thị</text>
+    <text x="0" y="120" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="37" font-weight="800" fill="url(#pinkText)">Phương Nhung</text>
 
-    <text x="0" y="148" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" fill="{TEXT_MUTED}">
+    <text x="0" y="154" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" fill="{TEXT_MUTED}">
       IT Student · Application Security Enthusiast · @pon0212
     </text>
 
-    <!-- Mini terminal prompt -->
-    <rect x="0" y="172" width="380" height="36" rx="8" fill="#0B0E14" stroke="#2D1B36"/>
-    <text x="14" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="{PINK_MAIN}">$ whoami</text>
-    <text x="84" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="{TEXT_PRIMARY}">sec-learner &amp;&amp; future AppSec Engineer</text>
+    <rect x="0" y="180" width="400" height="40" rx="10" fill="#090C12" stroke="#3B1D4A"/>
+    <circle cx="16" cy="200" r="3.5" fill="#EF4444"/>
+    <circle cx="28" cy="200" r="3.5" fill="#F59E0B"/>
+    <circle cx="40" cy="200" r="3.5" fill="#10B981"/>
+    <text x="58" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="{PINK_MAIN}">$ whoami</text>
+    <text x="128" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="{TEXT_PRIMARY}">sec-learner &amp;&amp; future AppSec</text>
   </g>
 
-  <!-- Right 3D Isometric Skyline -->
+  <!-- Right 3D Isometric Cyber Fortress -->
   <g>
+    {base_platform}
     {''.join(grid_lines)}
+    {grid_pulses}
     {''.join(tower_svgs)}
   </g>
 </svg>
 """
-    return svg_header(W, H, "Nguyễn Thị Phương Nhung — 3D Cyber Hero", "") + body
+    return svg_header(W, H, "Nguyễn Thị Phương Nhung — 3D Cyber Hero") + body
 
 
 def generate_security_loop_3d() -> str:
-    """5-stage 3D isometric AppSec loop: Code -> Audit -> Pentest -> Patch -> Harden."""
-    W, H = 960, 230
+    """5-stage 3D tiered isometric pedestals: Code -> Audit -> Pentest -> Patch -> Harden."""
+    W, H = 960, 250
     stages = [
-        ("CODE", "Build cleanly", 120, PINK_LIGHT, PINK_MAIN, PINK_DEEP, 0.0),
-        ("AUDIT", "Review &amp; SAST", 295, "#D8B4FE", PURPLE, "#6B21A8", 0.4),
-        ("PENTEST", "Burp &amp; OWASP", 480, "#A5F3FC", CYAN, "#0E7490", 0.8),
-        ("PATCH", "Fix root cause", 665, "#F9A8D4", "#EC4899", "#BE185D", 1.2),
-        ("HARDEN", "Ship securely", 840, PINK_LIGHT, PINK_MAIN, PINK_DEEP, 1.6),
+        ("CODE", "Build cleanly", 120, "pink", 0.0),
+        ("AUDIT", "Review &amp; SAST", 300, "purple", 0.4),
+        ("PENTEST", "Burp &amp; OWASP", 480, "cyan", 0.8),
+        ("PATCH", "Fix root cause", 660, "pink", 1.2),
+        ("HARDEN", "Ship securely", 840, "purple", 1.6),
     ]
 
     connectors = []
     for i in range(len(stages) - 1):
-        x1 = stages[i][2] + 46
-        x2 = stages[i + 1][2] - 46
-        y = 112
+        x1 = stages[i][2] + 48
+        x2 = stages[i + 1][2] - 48
+        y = 122
         connectors.append(
             f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{PINK_MAIN}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/>'
             f'<circle r="4" fill="{PINK_LIGHT}" filter="url(#softGlow)">'
-            f'  <animateMotion dur="1.6s" begin="{i * 0.35}s" repeatCount="indefinite" path="M {x1},{y} L {x2},{y}"/>'
+            f'  <animateMotion dur="1.5s" begin="{i * 0.35}s" repeatCount="indefinite" path="M {x1},{y} L {x2},{y}"/>'
             f'</circle>'
         )
 
-    # Return loop arc from Harden back to Code
-    loop_path = "M 840,165 C 840,205 120,205 120,165"
+    loop_path = "M 840,185 C 840,232 120,232 120,185"
     connectors.append(
-        f'<path d="{loop_path}" fill="none" stroke="{PURPLE}" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="6 6"/>'
+        f'<path d="{loop_path}" fill="none" stroke="{CYAN}" stroke-opacity="0.32" stroke-width="1.8" stroke-dasharray="6 6"/>'
         f'<circle r="4" fill="{CYAN}" filter="url(#softGlow)">'
         f'  <animateMotion dur="3.4s" repeatCount="indefinite" path="{loop_path}"/>'
         f'</circle>'
     )
 
     nodes = []
-    for label, sub, cx, top_c, left_c, right_c, delay in stages:
-        box = draw_iso_box(0, 0, 0, 34, 34, 24, cx, 118, top_c, left_c, right_c)
+    for label, sub, cx, scheme, delay in stages:
+        # Tiered 3D pedestal: dark base + colored body + floating glass crystal
+        pedestal = (
+            draw_iso_box(0, 0, -8, 48, 48, 8, cx, 134, "dark", with_shadow=True)
+            + draw_iso_box(0, 0, 0, 36, 36, 20, cx, 134, scheme)
+            + draw_iso_box(0, 0, 26, 20, 20, 14, cx, 134, "glass")
+        )
         nodes.append(
             f'<g>'
             f'  <g>'
             f'    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="{delay}s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-            f'    {box}'
+            f'    {pedestal}'
             f'  </g>'
-            f'  <text x="{cx}" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="{TEXT_PRIMARY}">{label}</text>'
-            f'  <text x="{cx}" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="{TEXT_MUTED}">{sub}</text>'
+            f'  <text x="{cx}" y="176" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="{TEXT_PRIMARY}">{label}</text>'
+            f'  <text x="{cx}" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="{TEXT_MUTED}">{sub}</text>'
             f'</g>'
         )
 
-    title_svg = (
-        f'<text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" '
-        f'font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2">SECURE SOFTWARE LIFECYCLE · 3D LOOP</text>'
-    )
-
     body = f"""
-  <ellipse cx="480" cy="115" rx="380" ry="70" fill="url(#pinkGlow)"/>
-  {title_svg}
+  <ellipse cx="480" cy="125" rx="400" ry="75" fill="url(#pinkGlow)"/>
+  <text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2.2">SECURE SOFTWARE LIFECYCLE · 3D LOOP</text>
   {''.join(connectors)}
   {''.join(nodes)}
 </svg>
@@ -294,39 +430,45 @@ def generate_security_loop_3d() -> str:
 
 
 def generate_stack_orbit_3d() -> str:
-    """3D isometric core cube with orbiting tech stack nodes."""
-    W, H = 960, 320
-    cx, cy = 480, 165
+    """Multi-block 3D isometric cyber core with orbiting tech stack nodes."""
+    W, H = 960, 330
+    cx, cy = 480, 172
 
-    # Orbiting items: (label, color, rx, ry, dur, phase_offset_sec)
     orbit_items = [
-        ("Python", "#38BDF8", 240, 72, 14, 0),
-        ("Burp Suite", PINK_MAIN, 240, 72, 14, -2.8),
-        ("OWASP Top 10", PINK_LIGHT, 240, 72, 14, -5.6),
-        ("C / C++", PURPLE, 240, 72, 14, -8.4),
-        ("Java", "#FB923C", 240, 72, 14, -11.2),
-        ("JavaScript", "#FACC15", 340, 102, 19, -1.5),
-        ("C#", "#C084FC", 340, 102, 19, -5.3),
-        ("Linux", "#34D399", 340, 102, 19, -9.1),
-        ("MySQL", CYAN, 340, 102, 19, -12.9),
-        ("Git / GitHub", "#F87171", 340, 102, 19, -16.7),
+        ("Python", "#38BDF8", 245, 72, 14, 0),
+        ("Burp Suite", PINK_MAIN, 245, 72, 14, -2.8),
+        ("OWASP Top 10", PINK_LIGHT, 245, 72, 14, -5.6),
+        ("C / C++", PURPLE, 245, 72, 14, -8.4),
+        ("Java", "#FB923C", 245, 72, 14, -11.2),
+        ("JavaScript", "#FACC15", 350, 104, 19, -1.5),
+        ("C#", "#C084FC", 350, 104, 19, -5.3),
+        ("Linux", "#34D399", 350, 104, 19, -9.1),
+        ("MySQL", CYAN, 350, 104, 19, -12.9),
+        ("Git / GitHub", "#F87171", 350, 104, 19, -16.7),
     ]
 
     orbit_rings = (
-        f'<ellipse cx="{cx}" cy="{cy}" rx="240" ry="72" fill="none" stroke="{PINK_MAIN}" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 6"/>'
-        f'<ellipse cx="{cx}" cy="{cy}" rx="340" ry="102" fill="none" stroke="{PURPLE}" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 6"/>'
+        f'<ellipse cx="{cx}" cy="{cy}" rx="245" ry="72" fill="none" stroke="{PINK_MAIN}" stroke-opacity="0.25" stroke-width="1.3" stroke-dasharray="4 6"/>'
+        f'<ellipse cx="{cx}" cy="{cy}" rx="350" ry="104" fill="none" stroke="{PURPLE}" stroke-opacity="0.24" stroke-width="1.3" stroke-dasharray="4 6"/>'
     )
 
-    # Core 3D cube
+    # Multi-layered 3D core: dark base + 2x2 cluster of glowing blocks + top glass holo-cube
+    core_blocks = (
+        draw_iso_box(0, 0, -28, 72, 72, 10, cx, cy, "dark", with_shadow=True)
+        + draw_iso_box(-16, -16, -18, 26, 26, 24, cx, cy, "purple")
+        + draw_iso_box(16, -16, -18, 26, 26, 24, cx, cy, "cyan")
+        + draw_iso_box(-16, 16, -18, 26, 26, 24, cx, cy, "pink")
+        + draw_iso_box(16, 16, -18, 26, 26, 30, cx, cy, "pink")
+        + draw_iso_box(0, 0, 16, 34, 34, 18, cx, cy, "glass")
+    )
     core_cube = (
         f'<g>'
-        f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-        f'  {draw_iso_box(0, 0, -24, 48, 48, 48, cx, cy, PINK_LIGHT, PINK_MAIN, PINK_DEEP)}'
-        f'  <text x="{cx}" y="{cy + 4}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="{BG_DARK}">APPSEC</text>'
+        f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="3.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+        f'  {core_blocks}'
+        f'  <text x="{cx}" y="{cy + 46}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="{PINK_LIGHT}" letter-spacing="1.5">APPSEC CORE</text>'
         f'</g>'
     )
 
-    # Generate elliptical motion paths
     nodes_svg = []
     for label, col, rx, ry, dur, begin in orbit_items:
         path_d = (
@@ -334,20 +476,20 @@ def generate_stack_orbit_3d() -> str:
             f"A {rx},{ry} 0 1,1 {cx - rx},{cy} "
             f"A {rx},{ry} 0 1,1 {cx + rx},{cy}"
         )
-        pill_w = max(72, len(label) * 8 + 24)
+        pill_w = max(76, len(label) * 8 + 26)
         nodes_svg.append(
             f'<g>'
             f'  <animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" path="{path_d}"/>'
-            f'  <animate attributeName="opacity" values="0.95;0.45;0.95;1;0.95" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
-            f'  <rect x="{-pill_w / 2}" y="-14" width="{pill_w}" height="28" rx="14" fill="#131824" stroke="{col}" stroke-width="1.4"/>'
-            f'  <circle cx="{-pill_w / 2 + 12}" cy="0" r="3.5" fill="{col}"/>'
-            f'  <text x="5" y="4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="{TEXT_PRIMARY}">{label}</text>'
+            f'  <animate attributeName="opacity" values="0.98;0.45;0.98;1;0.98" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
+            f'  <rect x="{-pill_w / 2}" y="-15" width="{pill_w}" height="30" rx="15" fill="#111622" stroke="{col}" stroke-width="1.4"/>'
+            f'  <circle cx="{-pill_w / 2 + 13}" cy="0" r="3.8" fill="{col}" filter="url(#softGlow)"/>'
+            f'  <text x="6" y="4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="{TEXT_PRIMARY}">{label}</text>'
             f'</g>'
         )
 
     body = f"""
-  <ellipse cx="{cx}" cy="{cy}" rx="280" ry="95" fill="url(#pinkGlow)"/>
-  <text x="{cx}" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2">TECH STACK &amp; SECURITY ORBIT</text>
+  <ellipse cx="{cx}" cy="{cy}" rx="290" ry="98" fill="url(#pinkGlow)"/>
+  <text x="{cx}" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2.2">TECH STACK &amp; SECURITY ORBIT</text>
   {orbit_rings}
   {core_cube}
   {''.join(nodes_svg)}
@@ -358,36 +500,37 @@ def generate_stack_orbit_3d() -> str:
 
 def generate_footer_3d() -> str:
     """3D isometric cyber-horizon footer card with AppSec tagline."""
-    W, H = 960, 170
+    W, H = 960, 175
 
-    # Decorative 3D cubes on left & right sides
-    left_cubes = (
+    left_cluster = (
         f'<g>'
         f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-        f'  {draw_iso_box(0, 0, 0, 26, 26, 36, 95, 118, PINK_LIGHT, PINK_MAIN, PINK_DEEP)}'
-        f'  {draw_iso_box(34, 14, 0, 18, 18, 22, 95, 118, "#D8B4FE", PURPLE, "#6B21A8")}'
+        f'  {draw_iso_box(-14, -10, 0, 26, 26, 40, 105, 124, "pink", with_shadow=True)}'
+        f'  {draw_iso_box(-14, -10, 40, 18, 18, 8, 105, 124, "glass")}'
+        f'  {draw_iso_box(22, 16, 0, 20, 20, 24, 105, 124, "purple", with_shadow=True)}'
         f'</g>'
     )
-    right_cubes = (
+    right_cluster = (
         f'<g>'
         f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.0s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-        f'  {draw_iso_box(0, 0, 0, 26, 26, 36, 865, 118, "#A5F3FC", CYAN, "#0E7490")}'
-        f'  {draw_iso_box(-34, 14, 0, 18, 18, 22, 865, 118, PINK_LIGHT, PINK_MAIN, PINK_DEEP)}'
+        f'  {draw_iso_box(14, -10, 0, 26, 26, 40, 855, 124, "cyan", with_shadow=True)}'
+        f'  {draw_iso_box(14, -10, 40, 18, 18, 8, 855, 124, "glass")}'
+        f'  {draw_iso_box(-22, 16, 0, 20, 20, 24, 855, 124, "pink", with_shadow=True)}'
         f'</g>'
     )
 
     body = f"""
-  <ellipse cx="480" cy="95" rx="340" ry="65" fill="url(#pinkGlow)"/>
-  <path d="M 0,132 Q 240,108 480,126 T 960,118 L 960,170 L 0,170 Z" fill="{PINK_DEEP}" fill-opacity="0.16"/>
-  <path d="M 0,142 Q 240,122 480,138 T 960,130" fill="none" stroke="{PINK_MAIN}" stroke-opacity="0.45" stroke-width="1.5"/>
+  <ellipse cx="480" cy="95" rx="350" ry="70" fill="url(#pinkGlow)"/>
+  <path d="M 0,136 Q 240,110 480,128 T 960,120 L 960,175 L 0,175 Z" fill="{PINK_DEEP}" fill-opacity="0.16"/>
+  <path d="M 0,145 Q 240,124 480,140 T 960,132" fill="none" stroke="{PINK_MAIN}" stroke-opacity="0.48" stroke-width="1.5"/>
 
-  {left_cubes}
-  {right_cubes}
+  {left_cluster}
+  {right_cluster}
 
   <g text-anchor="middle">
     <text x="480" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="{PINK_MAIN}" letter-spacing="2.5">APPSEC · SECURE CODING · PENTESTING</text>
-    <text x="480" y="92" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
-    <text x="480" y="122" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="{TEXT_MUTED}">Nguyễn Thị Phương Nhung · @pon0212 · Always learning, always securing</text>
+    <text x="480" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
+    <text x="480" y="124" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="{TEXT_MUTED}">Nguyễn Thị Phương Nhung · @pon0212 · Always learning, always securing</text>
   </g>
 </svg>
 """

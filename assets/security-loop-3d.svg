@@ -1,21 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" width="960" height="230" role="img" aria-label="Secure Software Lifecycle 3D Loop">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-label="Secure Software Lifecycle 3D Loop">
   <defs>
+    
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="55%" stop-color="#13111C"/>
-      <stop offset="100%" stop-color="#1A1025"/>
+      <stop offset="0%" stop-color="#090C12"/>
+      <stop offset="50%" stop-color="#110E1A"/>
+      <stop offset="100%" stop-color="#1A0F24"/>
     </linearGradient>
     <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="pinkText" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FBCFE8"/>
-      <stop offset="50%" stop-color="#F472B6"/>
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="45%" stop-color="#F472B6"/>
       <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+
+    <!-- 3D Face Shading Gradients -->
+    <linearGradient id="pinkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="55%" stop-color="#F9A8D4"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="pinkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#9D174D"/>
+    </linearGradient>
+    <linearGradient id="pinkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#500724"/>
+    </linearGradient>
+
+    <linearGradient id="purpleTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8FF"/>
+      <stop offset="60%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="purpleLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="purpleRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B21A8"/>
+      <stop offset="100%" stop-color="#3B0764"/>
+    </linearGradient>
+
+    <linearGradient id="cyanTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="60%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cyanLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="cyanRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#155E75"/>
+      <stop offset="100%" stop-color="#083344"/>
+    </linearGradient>
+
+    <linearGradient id="darkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2438"/>
+      <stop offset="100%" stop-color="#191524"/>
+    </linearGradient>
+    <linearGradient id="darkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1626"/>
+      <stop offset="100%" stop-color="#0E0B14"/>
+    </linearGradient>
+    <linearGradient id="darkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#120F1A"/>
+      <stop offset="100%" stop-color="#07050A"/>
+    </linearGradient>
+
+    <linearGradient id="glassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glassLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="glassRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -23,10 +99,10 @@
     </filter>
     
   </defs>
-  <rect width="960" height="230" rx="16" fill="url(#bgGrad)" stroke="#2D1B36" stroke-width="1.2"/>
+  <rect width="960" height="250" rx="18" fill="url(#bgGrad)" stroke="#3B1D4A" stroke-width="1.2"/>
 
-  <ellipse cx="480" cy="115" rx="380" ry="70" fill="url(#pinkGlow)"/>
-  <text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#FBCFE8" letter-spacing="2">SECURE SOFTWARE LIFECYCLE · 3D LOOP</text>
-  <line x1="166" y1="112" x2="249" y2="112" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.6s" begin="0.0s" repeatCount="indefinite" path="M 166,112 L 249,112"/></circle><line x1="341" y1="112" x2="434" y2="112" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.6s" begin="0.35s" repeatCount="indefinite" path="M 341,112 L 434,112"/></circle><line x1="526" y1="112" x2="619" y2="112" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.6s" begin="0.7s" repeatCount="indefinite" path="M 526,112 L 619,112"/></circle><line x1="711" y1="112" x2="794" y2="112" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.6s" begin="1.0499999999999998s" repeatCount="indefinite" path="M 711,112 L 794,112"/></circle><path d="M 840,165 C 840,205 120,205 120,165" fill="none" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="6 6"/><circle r="4" fill="#22D3EE" filter="url(#softGlow)">  <animateMotion dur="3.4s" repeatCount="indefinite" path="M 840,165 C 840,205 120,205 120,165"/></circle>
-  <g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="90.56,94.0 120.0,111.0 120.0,135.0 90.56,118.0" fill="#F472B6"/><polygon points="120.0,111.0 149.44,94.0 149.44,118.0 120.0,135.0" fill="#DB2777"/><polygon points="120.0,77.0 149.44,94.0 120.0,111.0 90.56,94.0" fill="#FBCFE8"/></g>  </g>  <text x="120" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#F8FAFC">CODE</text>  <text x="120" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Build cleanly</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="265.56,94.0 295.0,111.0 295.0,135.0 265.56,118.0" fill="#A855F7"/><polygon points="295.0,111.0 324.44,94.0 324.44,118.0 295.0,135.0" fill="#6B21A8"/><polygon points="295.0,77.0 324.44,94.0 295.0,111.0 265.56,94.0" fill="#D8B4FE"/></g>  </g>  <text x="295" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#F8FAFC">AUDIT</text>  <text x="295" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Review &amp; SAST</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="450.56,94.0 480.0,111.0 480.0,135.0 450.56,118.0" fill="#22D3EE"/><polygon points="480.0,111.0 509.44,94.0 509.44,118.0 480.0,135.0" fill="#0E7490"/><polygon points="480.0,77.0 509.44,94.0 480.0,111.0 450.56,94.0" fill="#A5F3FC"/></g>  </g>  <text x="480" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#F8FAFC">PENTEST</text>  <text x="480" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Burp &amp; OWASP</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="635.56,94.0 665.0,111.0 665.0,135.0 635.56,118.0" fill="#EC4899"/><polygon points="665.0,111.0 694.44,94.0 694.44,118.0 665.0,135.0" fill="#BE185D"/><polygon points="665.0,77.0 694.44,94.0 665.0,111.0 635.56,94.0" fill="#F9A8D4"/></g>  </g>  <text x="665" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#F8FAFC">PATCH</text>  <text x="665" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Fix root cause</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="1.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="810.56,94.0 840.0,111.0 840.0,135.0 810.56,118.0" fill="#F472B6"/><polygon points="840.0,111.0 869.44,94.0 869.44,118.0 840.0,135.0" fill="#DB2777"/><polygon points="840.0,77.0 869.44,94.0 840.0,111.0 810.56,94.0" fill="#FBCFE8"/></g>  </g>  <text x="840" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#F8FAFC">HARDEN</text>  <text x="840" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Ship securely</text></g>
+  <ellipse cx="480" cy="125" rx="400" ry="75" fill="url(#pinkGlow)"/>
+  <text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#FBCFE8" letter-spacing="2.2">SECURE SOFTWARE LIFECYCLE · 3D LOOP</text>
+  <line x1="168" y1="122" x2="252" y2="122" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.5s" begin="0.0s" repeatCount="indefinite" path="M 168,122 L 252,122"/></circle><line x1="348" y1="122" x2="432" y2="122" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.5s" begin="0.35s" repeatCount="indefinite" path="M 348,122 L 432,122"/></circle><line x1="528" y1="122" x2="612" y2="122" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.5s" begin="0.7s" repeatCount="indefinite" path="M 528,122 L 612,122"/></circle><line x1="708" y1="122" x2="792" y2="122" stroke="#F472B6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><circle r="4" fill="#FBCFE8" filter="url(#softGlow)">  <animateMotion dur="1.5s" begin="1.0499999999999998s" repeatCount="indefinite" path="M 708,122 L 792,122"/></circle><path d="M 840,185 C 840,232 120,232 120,185" fill="none" stroke="#22D3EE" stroke-opacity="0.32" stroke-width="1.8" stroke-dasharray="6 6"/><circle r="4" fill="#22D3EE" filter="url(#softGlow)">  <animateMotion dur="3.4s" repeatCount="indefinite" path="M 840,185 C 840,232 120,232 120,185"/></circle>
+  <g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <polygon points="120.0,112.08 164.89,138.0 120.0,163.92 75.11,138.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="78.43,134.0 120.0,158.0 120.0,166.0 78.43,142.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="120.0,158.0 161.57,134.0 161.57,142.0 120.0,166.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="120.0,110.0 161.57,134.0 120.0,158.0 78.43,134.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="88.82,114.0 120.0,132.0 120.0,152.0 88.82,134.0" fill="url(#pinkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="120.0,132.0 151.18,114.0 151.18,134.0 120.0,152.0" fill="url(#pinkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="120.0,96.0 151.18,114.0 120.0,132.0 88.82,114.0" fill="url(#pinkTop)" stroke="#FBCFE8" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="102.68,94.0 120.0,104.0 120.0,118.0 102.68,108.0" fill="url(#glassLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="120.0,104.0 137.32,94.0 137.32,108.0 120.0,118.0" fill="url(#glassRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="120.0,84.0 137.32,94.0 120.0,104.0 102.68,94.0" fill="url(#glassTop)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9"/></g>  </g>  <text x="120" y="176" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">CODE</text>  <text x="120" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Build cleanly</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <polygon points="300.0,112.08 344.89,138.0 300.0,163.92 255.11,138.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="258.43,134.0 300.0,158.0 300.0,166.0 258.43,142.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="300.0,158.0 341.57,134.0 341.57,142.0 300.0,166.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="300.0,110.0 341.57,134.0 300.0,158.0 258.43,134.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="268.82,114.0 300.0,132.0 300.0,152.0 268.82,134.0" fill="url(#purpleLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="300.0,132.0 331.18,114.0 331.18,134.0 300.0,152.0" fill="url(#purpleRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="300.0,96.0 331.18,114.0 300.0,132.0 268.82,114.0" fill="url(#purpleTop)" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="282.68,94.0 300.0,104.0 300.0,118.0 282.68,108.0" fill="url(#glassLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="300.0,104.0 317.32,94.0 317.32,108.0 300.0,118.0" fill="url(#glassRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="300.0,84.0 317.32,94.0 300.0,104.0 282.68,94.0" fill="url(#glassTop)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9"/></g>  </g>  <text x="300" y="176" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">AUDIT</text>  <text x="300" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Review &amp; SAST</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <polygon points="480.0,112.08 524.89,138.0 480.0,163.92 435.11,138.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="438.43,134.0 480.0,158.0 480.0,166.0 438.43,142.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="480.0,158.0 521.57,134.0 521.57,142.0 480.0,166.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="480.0,110.0 521.57,134.0 480.0,158.0 438.43,134.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="448.82,114.0 480.0,132.0 480.0,152.0 448.82,134.0" fill="url(#cyanLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="480.0,132.0 511.18,114.0 511.18,134.0 480.0,152.0" fill="url(#cyanRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="480.0,96.0 511.18,114.0 480.0,132.0 448.82,114.0" fill="url(#cyanTop)" stroke="#A5F3FC" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="462.68,94.0 480.0,104.0 480.0,118.0 462.68,108.0" fill="url(#glassLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="480.0,104.0 497.32,94.0 497.32,108.0 480.0,118.0" fill="url(#glassRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="480.0,84.0 497.32,94.0 480.0,104.0 462.68,94.0" fill="url(#glassTop)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9"/></g>  </g>  <text x="480" y="176" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">PENTEST</text>  <text x="480" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Burp &amp; OWASP</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <polygon points="660.0,112.08 704.89,138.0 660.0,163.92 615.11,138.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="618.43,134.0 660.0,158.0 660.0,166.0 618.43,142.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="660.0,158.0 701.57,134.0 701.57,142.0 660.0,166.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="660.0,110.0 701.57,134.0 660.0,158.0 618.43,134.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="628.82,114.0 660.0,132.0 660.0,152.0 628.82,134.0" fill="url(#pinkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="660.0,132.0 691.18,114.0 691.18,134.0 660.0,152.0" fill="url(#pinkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="660.0,96.0 691.18,114.0 660.0,132.0 628.82,114.0" fill="url(#pinkTop)" stroke="#FBCFE8" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="642.68,94.0 660.0,104.0 660.0,118.0 642.68,108.0" fill="url(#glassLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="660.0,104.0 677.32,94.0 677.32,108.0 660.0,118.0" fill="url(#glassRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="660.0,84.0 677.32,94.0 660.0,104.0 642.68,94.0" fill="url(#glassTop)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9"/></g>  </g>  <text x="660" y="176" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">PATCH</text>  <text x="660" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Fix root cause</text></g><g>  <g>    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.2s" begin="1.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>    <polygon points="840.0,112.08 884.89,138.0 840.0,163.92 795.11,138.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="798.43,134.0 840.0,158.0 840.0,166.0 798.43,142.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="840.0,158.0 881.57,134.0 881.57,142.0 840.0,166.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="840.0,110.0 881.57,134.0 840.0,158.0 798.43,134.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="808.82,114.0 840.0,132.0 840.0,152.0 808.82,134.0" fill="url(#purpleLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="840.0,132.0 871.18,114.0 871.18,134.0 840.0,152.0" fill="url(#purpleRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="840.0,96.0 871.18,114.0 840.0,132.0 808.82,114.0" fill="url(#purpleTop)" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="822.68,94.0 840.0,104.0 840.0,118.0 822.68,108.0" fill="url(#glassLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="840.0,104.0 857.32,94.0 857.32,108.0 840.0,118.0" fill="url(#glassRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="840.0,84.0 857.32,94.0 840.0,104.0 822.68,94.0" fill="url(#glassTop)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9"/></g>  </g>  <text x="840" y="176" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">HARDEN</text>  <text x="840" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Ship securely</text></g>
 </svg>

@@ -1,21 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" width="960" height="170" role="img" aria-label="pon0212 3D Footer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 175" width="960" height="175" role="img" aria-label="pon0212 3D Footer">
   <defs>
+    
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="55%" stop-color="#13111C"/>
-      <stop offset="100%" stop-color="#1A1025"/>
+      <stop offset="0%" stop-color="#090C12"/>
+      <stop offset="50%" stop-color="#110E1A"/>
+      <stop offset="100%" stop-color="#1A0F24"/>
     </linearGradient>
     <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="pinkText" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FBCFE8"/>
-      <stop offset="50%" stop-color="#F472B6"/>
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="45%" stop-color="#F472B6"/>
       <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+
+    <!-- 3D Face Shading Gradients -->
+    <linearGradient id="pinkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="55%" stop-color="#F9A8D4"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="pinkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#9D174D"/>
+    </linearGradient>
+    <linearGradient id="pinkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#500724"/>
+    </linearGradient>
+
+    <linearGradient id="purpleTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8FF"/>
+      <stop offset="60%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="purpleLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="purpleRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B21A8"/>
+      <stop offset="100%" stop-color="#3B0764"/>
+    </linearGradient>
+
+    <linearGradient id="cyanTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="60%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cyanLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="cyanRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#155E75"/>
+      <stop offset="100%" stop-color="#083344"/>
+    </linearGradient>
+
+    <linearGradient id="darkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2438"/>
+      <stop offset="100%" stop-color="#191524"/>
+    </linearGradient>
+    <linearGradient id="darkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1626"/>
+      <stop offset="100%" stop-color="#0E0B14"/>
+    </linearGradient>
+    <linearGradient id="darkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#120F1A"/>
+      <stop offset="100%" stop-color="#07050A"/>
+    </linearGradient>
+
+    <linearGradient id="glassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glassLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="glassRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -23,18 +99,18 @@
     </filter>
     
   </defs>
-  <rect width="960" height="170" rx="16" fill="url(#bgGrad)" stroke="#2D1B36" stroke-width="1.2"/>
+  <rect width="960" height="175" rx="18" fill="url(#bgGrad)" stroke="#3B1D4A" stroke-width="1.2"/>
 
-  <ellipse cx="480" cy="95" rx="340" ry="65" fill="url(#pinkGlow)"/>
-  <path d="M 0,132 Q 240,108 480,126 T 960,118 L 960,170 L 0,170 Z" fill="#DB2777" fill-opacity="0.16"/>
-  <path d="M 0,142 Q 240,122 480,138 T 960,130" fill="none" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <ellipse cx="480" cy="95" rx="350" ry="70" fill="url(#pinkGlow)"/>
+  <path d="M 0,136 Q 240,110 480,128 T 960,120 L 960,175 L 0,175 Z" fill="#DB2777" fill-opacity="0.16"/>
+  <path d="M 0,145 Q 240,124 480,140 T 960,132" fill="none" stroke="#F472B6" stroke-opacity="0.48" stroke-width="1.5"/>
 
-  <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="72.48,82.0 95.0,95.0 95.0,131.0 72.48,118.0" fill="#F472B6"/><polygon points="95.0,95.0 117.52,82.0 117.52,118.0 95.0,131.0" fill="#DB2777"/><polygon points="95.0,69.0 117.52,82.0 95.0,95.0 72.48,82.0" fill="#FBCFE8"/></g>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="96.73,120.0 112.32,129.0 112.32,151.0 96.73,142.0" fill="#A855F7"/><polygon points="112.32,129.0 127.91,120.0 127.91,142.0 112.32,151.0" fill="#6B21A8"/><polygon points="112.32,111.0 127.91,120.0 112.32,129.0 96.73,120.0" fill="#D8B4FE"/></g></g>
-  <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.0s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="842.48,82.0 865.0,95.0 865.0,131.0 842.48,118.0" fill="#22D3EE"/><polygon points="865.0,95.0 887.52,82.0 887.52,118.0 865.0,131.0" fill="#0E7490"/><polygon points="865.0,69.0 887.52,82.0 865.0,95.0 842.48,82.0" fill="#A5F3FC"/></g>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="807.84,86.0 823.43,95.0 823.43,117.0 807.84,108.0" fill="#F472B6"/><polygon points="823.43,95.0 839.02,86.0 839.02,108.0 823.43,117.0" fill="#DB2777"/><polygon points="823.43,77.0 839.02,86.0 823.43,95.0 807.84,86.0" fill="#FBCFE8"/></g></g>
+  <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="101.54,101.96 125.85,116.0 101.54,130.04 77.22,116.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="79.02,72.0 101.54,85.0 101.54,125.0 79.02,112.0" fill="url(#pinkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="101.54,85.0 124.05,72.0 124.05,112.0 101.54,125.0" fill="url(#pinkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="101.54,59.0 124.05,72.0 101.54,85.0 79.02,72.0" fill="url(#pinkTop)" stroke="#FBCFE8" stroke-opacity="0.45" stroke-width="0.9"/></g>  <g stroke-linejoin="round">  <polygon points="85.95,64.0 101.54,73.0 101.54,81.0 85.95,72.0" fill="url(#glassLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="101.54,73.0 117.12,64.0 117.12,72.0 101.54,81.0" fill="url(#glassRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="101.54,55.0 117.12,64.0 101.54,73.0 85.95,64.0" fill="url(#glassTop)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9"/></g>  <polygon points="110.2,136.2 128.9,147.0 110.2,157.8 91.49,147.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="92.88,119.0 110.2,129.0 110.2,153.0 92.88,143.0" fill="url(#purpleLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="110.2,129.0 127.52,119.0 127.52,143.0 110.2,153.0" fill="url(#purpleRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="110.2,109.0 127.52,119.0 110.2,129.0 92.88,119.0" fill="url(#purpleTop)" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="0.9"/></g></g>
+  <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.0s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="875.78,115.96 900.1,130.0 875.78,144.04 851.47,130.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="853.27,86.0 875.78,99.0 875.78,139.0 853.27,126.0" fill="url(#cyanLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="875.78,99.0 898.3,86.0 898.3,126.0 875.78,139.0" fill="url(#cyanRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="875.78,73.0 898.3,86.0 875.78,99.0 853.27,86.0" fill="url(#cyanTop)" stroke="#A5F3FC" stroke-opacity="0.45" stroke-width="0.9"/></g>  <g stroke-linejoin="round">  <polygon points="860.2,78.0 875.78,87.0 875.78,95.0 860.2,86.0" fill="url(#glassLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="875.78,87.0 891.37,78.0 891.37,86.0 875.78,95.0" fill="url(#glassRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="875.78,69.0 891.37,78.0 875.78,87.0 860.2,78.0" fill="url(#glassTop)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9"/></g>  <polygon points="822.09,114.2 840.8,125.0 822.09,135.8 803.38,125.0" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="804.77,97.0 822.09,107.0 822.09,131.0 804.77,121.0" fill="url(#pinkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="822.09,107.0 839.41,97.0 839.41,121.0 822.09,131.0" fill="url(#pinkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="822.09,87.0 839.41,97.0 822.09,107.0 804.77,97.0" fill="url(#pinkTop)" stroke="#FBCFE8" stroke-opacity="0.45" stroke-width="0.9"/></g></g>
 
   <g text-anchor="middle">
     <text x="480" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#F472B6" letter-spacing="2.5">APPSEC · SECURE CODING · PENTESTING</text>
-    <text x="480" y="92" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
-    <text x="480" y="122" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#94A3B8">Nguyễn Thị Phương Nhung · @pon0212 · Always learning, always securing</text>
+    <text x="480" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
+    <text x="480" y="124" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#94A3B8">Nguyễn Thị Phương Nhung · @pon0212 · Always learning, always securing</text>
   </g>
 </svg>
