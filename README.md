@@ -15,7 +15,9 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=800&color=F472B6&center=true&vCenter=true&width=850&lines=Cyber+Security+Student;Application+Security+Enthusiast;Secure+Software+Development+Learner;Future+AppSec+Engineer" alt="Typing SVG" />
 </p>
 
----
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
 
 ## 🎯 Focus & Goals
 
@@ -26,7 +28,9 @@
 | **Goal** | Aspiring **AppSec Engineer** — building safer, more reliable systems |
 | **Reach me** | [pnhung0212@gmail.com](mailto:pnhung0212@gmail.com) |
 
----
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
 
 ## 🌸 About Me
 
@@ -45,7 +49,9 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
   <img width="100%" src="./assets/security-loop-3d.svg" alt="Secure Software Lifecycle — 3D Loop" />
 </p>
 
----
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
 
 ## 🛠️ Tech Stack & Security Focus
 
@@ -65,7 +71,9 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
   <img src="https://img.shields.io/badge/Secure%20Coding-DB2777?style=for-the-badge&logo=codeforces&logoColor=white" />
 </p>
 
----
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
 
 ## 🚀 Featured Projects
 
@@ -79,7 +87,9 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 | **LTM** | `C#` | [pon0212/LTM](https://github.com/pon0212/LTM) |
 | **IOT** | `C / Makefile` | [pon0212/IOT](https://github.com/pon0212/IOT) |
 
----
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
 
 ## 🧊 3D Contribution Graph
 
@@ -87,7 +97,9 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
   <img src="profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Graph" width="100%" />
 </div>
 
----
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
 
 ## 📊 GitHub Stats & Streak
 
