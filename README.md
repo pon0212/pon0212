@@ -69,13 +69,17 @@ IT student, aiming to be an **AppSec Engineer**.
   <img width="100%" src="./assets/projects-3d.svg" alt="Featured Projects — 3D Showcase" />
 </p>
 
+<div align="center">
+
 | Project | Description | Tech Stack | Source |
-| :--- | :--- | :--- | :--- |
+| :--- | :--- | :---: | :---: |
 | ✈️ **V-Travel** | Travel booking desktop app | `C#` · `WPF` | [Repo ↗](https://github.com/pon0212/V-Travel) |
 | 🗺️ **QLTour** | Tour management app | `Python` | [Repo ↗](https://github.com/pon0212/QLTour) |
 | 🧩 **DO_AN_CTDL-GT** | Class manager built on linked lists | `C++` | [Repo ↗](https://github.com/pon0212/DO_AN_CTDL-GT) |
 | 🌐 **LTM** | Network programming labs | `C#` | [Repo ↗](https://github.com/pon0212/LTM) |
 | 🔌 **IOT** | ESP32 labs | `C++` | [Repo ↗](https://github.com/pon0212/IOT) |
+
+</div>
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
