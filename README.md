@@ -82,12 +82,6 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 </p>
 
 <p align="center">
-  <b>Languages:</b> C · C++ · C# · Python · Java · TypeScript · JavaScript · SQL<br/>
-  <b>Tools &amp; Infra:</b> Linux · Git · GitHub · MySQL · Docker · Postman · VS Code · Visual Studio<br/>
-  <b>Security:</b> OWASP Top 10 · Burp Suite · Kali Linux · Wireshark · Web Pentesting · Secure Coding
-</p>
-
-<p align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
