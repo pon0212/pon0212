@@ -127,23 +127,15 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
   </a>
 </p>
 
-<div align="center">
-  <img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=pon0212&theme=tokyo-night&hide_border=true&area=true&custom_title=Contribution%20Activity&color=F472B6&line=22D3EE&point=FBCFE8" alt="Contribution activity graph" />
-</div>
-
 <p align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 🐍 Contribution Snake
+## 🏗️ 3D City Builder
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./dist/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./dist/github-contribution-grid-snake.svg">
-    <img alt="github contribution grid snake animation" src="./dist/github-contribution-grid-snake.svg">
-  </picture>
-</div>
+<p align="center">
+  <img width="100%" src="./assets/builder-3d.svg" alt="3D City Builder — Commit by Commit" />
+</p>
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />

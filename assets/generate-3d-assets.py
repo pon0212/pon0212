@@ -607,6 +607,77 @@ def generate_projects_3d() -> str:
     return svg_header(W, H, "Featured Projects 3D Showcase") + body
 
 
+def generate_builder_3d() -> str:
+    """Animated 3D isometric city/house builder with a sweeping neon slider."""
+    W, H = 960, 250
+    dur = 8.0
+
+    # 9 isometric buildings arranged left-to-right across the stage
+    buildings = [
+        (140, 148, 28, 28, 38, "purple", 0.08),
+        (225, 148, 30, 30, 56, "pink", 0.18),
+        (310, 148, 28, 28, 44, "cyan", 0.28),
+        (395, 148, 34, 34, 72, "pink", 0.38),
+        (480, 148, 36, 36, 84, "purple", 0.48),
+        (565, 148, 30, 30, 52, "cyan", 0.58),
+        (650, 148, 34, 34, 68, "pink", 0.68),
+        (735, 148, 28, 28, 46, "purple", 0.78),
+        (820, 148, 32, 32, 60, "cyan", 0.88),
+    ]
+
+    plots_svg = []
+    buildings_svg = []
+    for cx, cy, w, d, h, scheme, trigger in buildings:
+        # Base plot always visible
+        plots_svg.append(draw_iso_box(0, 0, -6, w + 12, d + 12, 6, cx, cy, "dark", with_shadow=True))
+
+        # Building rises when slider passes `trigger`
+        t0 = max(0.01, trigger - 0.06)
+        t1 = min(0.94, trigger + 0.06)
+        key_times = f"0; {t0:.2f}; {t1:.2f}; 0.94; 1"
+
+        house = (
+            draw_iso_box(0, 0, 0, w, d, h, cx, cy, scheme)
+            + draw_tower_bands(0, 0, w, d, [z for z in range(16, h, 16)], cx, cy, PINK_LIGHT if scheme != "cyan" else CYAN)
+            + draw_iso_box(0, 0, h, w - 10, d - 10, 10, cx, cy, "glass")
+        )
+        buildings_svg.append(
+            f'<g>'
+            f'  <animate attributeName="opacity" values="0.12; 0.12; 1; 1; 0.12" keyTimes="{key_times}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'  <animateTransform attributeName="transform" type="translate" values="0,26; 0,26; 0,0; 0,0; 0,26" keyTimes="{key_times}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'  {house}'
+            f'</g>'
+        )
+
+    # Sweeping vertical neon scanner + bottom progress slider
+    slider_svg = f"""
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="90,0; 860,0; 90,0" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
+    <line x1="0" y1="54" x2="0" y2="178" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.85" filter="url(#softGlow)"/>
+    <rect x="-8" y="48" width="16" height="8" rx="4" fill="{PINK_LIGHT}" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Bottom Progress Slider Track -->
+  <rect x="90" y="204" width="770" height="8" rx="4" fill="#181D2B" stroke="#3B1D4A" stroke-width="1"/>
+  <rect x="90" y="204" width="0" height="8" rx="4" fill="url(#pinkText)">
+    <animate attributeName="width" values="0; 770; 0" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="90" cy="208" r="7" fill="{PINK_LIGHT}" stroke="{PINK_DEEP}" stroke-width="2" filter="url(#softGlow)">
+    <animate attributeName="cx" values="90; 860; 90" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
+  </circle>
+"""
+
+    body = f"""
+  <ellipse cx="480" cy="135" rx="410" ry="80" fill="url(#pinkGlow)"/>
+  <text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2.2">3D CITY BUILDER · COMMIT BY COMMIT</text>
+  {''.join(plots_svg)}
+  {''.join(buildings_svg)}
+  {slider_svg}
+</svg>
+"""
+    return svg_header(W, H, "3D City Builder — Commit by Commit") + body
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     files = {
@@ -614,6 +685,7 @@ def main() -> None:
         "security-loop-3d.svg": generate_security_loop_3d(),
         "stack-orbit-3d.svg": generate_stack_orbit_3d(),
         "projects-3d.svg": generate_projects_3d(),
+        "builder-3d.svg": generate_builder_3d(),
         "footer-3d.svg": generate_footer_3d(),
     }
     for name, content in files.items():
