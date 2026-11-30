@@ -18,13 +18,23 @@
 
 ### 🌸 About Me
 
-<img align="right" src="./assets/avatar.jpg" width="185" alt="Nguyễn Thị Phương Nhung"/>
+<img align="right" src="./assets/avatar.jpg" width="210" alt="Nguyễn Thị Phương Nhung"/>
 
-IT student, aiming to be an **AppSec Engineer**.
+Hi there! I'm **Nguyễn Thị Phương Nhung** (`@pon0212`), a passionate **IT Student** focusing on **Cybersecurity & Application Security**.
 
-- 🔐 OWASP Top 10 · Secure coding · Burp Suite
-- 🛠️ C# · Python · C/C++ · Java
-- 📫 [pnhung0212@gmail.com](mailto:pnhung0212@gmail.com)
+I love exploring how web applications work under the hood, analyzing vulnerabilities, and learning how to design and build safer, more reliable software systems — bridging **software development** with **offensive & defensive security**.
+
+- 🎓 **Background:** Information Technology student · building desktop, web & embedded projects
+- 🔐 **Security Focus:** OWASP Top 10 · Web Application Pentesting · Secure Coding · Burp Suite
+- 🛠️ **Dev Stack:** C# (WPF) · Python · C / C++ · Java · JavaScript · MySQL
+- 🚀 **Goal:** Growing into an **AppSec Engineer** — shipping clean code that holds up against real-world threats
+- 📫 **Reach me:** [pnhung0212@gmail.com](mailto:pnhung0212@gmail.com)
+
+<p align="left">
+  <img src="https://img.shields.io/badge/🎓_Role-Cyber_Security_Student-FCE7F3?style=for-the-badge&colorB=DB2777" />&nbsp;&nbsp;<img src="https://img.shields.io/badge/🔐_Interests-AppSec_%7C_PenTesting-FCE7F3?style=for-the-badge&colorB=F472B6" />
+  <br/>
+  <img src="https://img.shields.io/badge/🚀_Goal-AppSec_Engineer-FCE7F3?style=for-the-badge&colorB=DB2777" />&nbsp;&nbsp;<img src="https://img.shields.io/badge/💡_Strengths-Problem_Solving-FCE7F3?style=for-the-badge&colorB=F472B6" />
+</p>
 
 <br clear="right"/>
 
