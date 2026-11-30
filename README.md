@@ -20,7 +20,7 @@
 </p>
 
 ## 🎯 Focus & Goals
-
+| | |
 | **Role** | IT Student · Cybersecurity & Application Security Learner |
 | **Interests** | Application Security (AppSec) · Web Pentesting · Secure Coding |
 | **Goal** | Aspiring **AppSec Engineer** — building safer, more reliable systems |
