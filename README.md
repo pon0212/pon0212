@@ -105,31 +105,6 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
   </a>
 </p>
 
----
-
-<details>
-<summary><b>🎨 About the 3D artwork in this README</b></summary>
-
-<br/>
-
-The isometric scenes above (`hero-3d.svg`, `security-loop-3d.svg`, `stack-orbit-3d.svg`, `github-stats-3d.svg`) are **hand-generated animated SVGs** built with pure Python standard library — no external images or JavaScript. Every 3D block is projected using isometric math and animated with native SVG `<animate>` / `<animateMotion>`.
-
-```bash
-python assets/generate-3d-assets.py
-python assets/generate-stats-card.py pon0212
-```
-
-| Asset | What it shows |
-|---|---|
-| [`hero-3d.svg`](./assets/hero-3d.svg) | Isometric pink-cyber skyline where each tower bobs on its own easing curve |
-| [`security-loop-3d.svg`](./assets/security-loop-3d.svg) | Secure software lifecycle (`Code → Audit → Pentest → Patch → Harden`) on a 3D loop |
-| [`stack-orbit-3d.svg`](./assets/stack-orbit-3d.svg) | Languages, tools & security skills orbiting a 3D `APPSEC` core cube |
-| [`github-stats-3d.svg`](./assets/github-stats-3d.svg) | Live repo/star/follower counts and 3D language bar chart, updated daily by [`stats.yml`](./.github/workflows/stats.yml) |
-
-</details>
-
----
-
 <div align="center">
   <blockquote>
     <em>"Never say all you know. And never believe all you hear." — PoN</em>
