@@ -630,9 +630,9 @@ def generate_builder_3d() -> str:
     milestones = [
         (132, 148, 30, 30, 42, "purple", 0.08, "C / C++", "DSA Core"),
         (248, 148, 32, 32, 54, "cyan", 0.21, "Python", "Scripting"),
-        (364, 148, 32, 32, 66, "pink", 0.34, "C# / .NET", "Desktop & Web"),
+        (364, 148, 32, 32, 66, "pink", 0.34, "C# / .NET", "Desktop &amp; Web"),
         (480, 148, 34, 34, 72, "purple", 0.47, "TypeScript", "Full-Stack"),
-        (596, 148, 32, 32, 60, "cyan", 0.60, "Linux / Git", "Infra & Ops"),
+        (596, 148, 32, 32, 60, "cyan", 0.60, "Linux / Git", "Infra &amp; Ops"),
         (712, 148, 34, 34, 78, "pink", 0.73, "OWASP Top 10", "Web Security"),
         (828, 148, 38, 38, 92, "pink", 0.86, "AppSec", "Target Goal"),
     ]
