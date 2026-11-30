@@ -41,7 +41,7 @@
     <td width="32%" align="center" valign="middle">
       <img src="./assets/avatar.jpg" width="230" alt="Nguyễn Thị Phương Nhung" />
       <br/><br/>
-      <sub><em>"See no evil, hear no evil, speak no evil." — Three Wise Monkeys</em></sub>
+      <sub><em>"See no evil, hear no evil, speak no evil." — PoN</em></sub>
     </td>
   </tr>
 </table>
