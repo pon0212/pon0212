@@ -20,11 +20,13 @@
 </p>
 
 ## 🎯 Focus & Goals
-| | |
-| **Role** | IT Student · Cybersecurity & Application Security Learner |
-| **Interests** | Application Security (AppSec) · Web Pentesting · Secure Coding |
-| **Goal** | Aspiring **AppSec Engineer** — building safer, more reliable systems |
-| **Reach me** | [pnhung0212@gmail.com](mailto:pnhung0212@gmail.com) |
+
+| Focus | Details |
+| :--- | :--- |
+| 🎓 **Role** | IT Student · Cybersecurity & Application Security Learner |
+| 🔐 **Interests** | Application Security (AppSec) · Web Pentesting · Secure Coding |
+| 🚀 **Goal** | Aspiring **AppSec Engineer** — building safer, more reliable systems |
+| 📫 **Reach me** | [pnhung0212@gmail.com](mailto:pnhung0212@gmail.com) |
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
