@@ -19,7 +19,7 @@
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 🌸 About Me
+### 🌸 About Me
 
 <img align="right" src="https://media.giphy.com/media/ZQW9Wx6C4OX0mbzPvj/giphy.gif" width="250" alt="Cyber Security GIF"/>
 
@@ -39,7 +39,7 @@ IT student, aiming to be an **AppSec Engineer**.
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 🛠️ Tech Stack & Security Focus
+### 🛠️ Tech Stack & Security Focus
 
 <p align="center">
   <img width="100%" src="./assets/stack-orbit-3d.svg" alt="Tech Stack & Security Orbit 3D" />
@@ -63,7 +63,7 @@ IT student, aiming to be an **AppSec Engineer**.
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 🚀 Featured Projects
+### 🚀 Featured Projects
 
 <p align="center">
   <img width="100%" src="./assets/projects-3d.svg" alt="Featured Projects — 3D Showcase" />
@@ -81,7 +81,7 @@ IT student, aiming to be an **AppSec Engineer**.
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 🧊 3D Contribution Graph
+### 🧊 3D Contribution Graph
 
 <div align="center">
   <img src="./assets/contrib-lanterns.svg" alt="Lantern night: each lantern is one active day" width="100%" />
@@ -91,7 +91,7 @@ IT student, aiming to be an **AppSec Engineer**.
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 🔥 GitHub Streak
+### 🔥 GitHub Streak
 
 <p align="center">
   <a href="https://github.com/pon0212">
@@ -103,7 +103,7 @@ IT student, aiming to be an **AppSec Engineer**.
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 📊 3D Commit Counter
+### 📊 3D Commit Counter
 
 <p align="center">
   <img width="100%" src="./assets/builder-3d.svg" alt="3D Live Commit Counter" />
