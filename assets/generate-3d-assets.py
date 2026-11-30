@@ -499,38 +499,67 @@ def generate_stack_orbit_3d() -> str:
 
 
 def generate_footer_3d() -> str:
-    """3D isometric cyber-horizon footer card with AppSec tagline."""
-    W, H = 960, 175
+    """3D isometric cyber-horizon footer card with AppSec tagline & aurora waves."""
+    W, H = 960, 195
+
+    # Subtle isometric horizon grid lines on bottom floor
+    horizon_lines = []
+    for x in range(-40, 1020, 60):
+        horizon_lines.append(
+            f'<line x1="{x}" y1="195" x2="{480 + (x - 480) * 0.55:.1f}" y2="128" stroke="{PINK_MAIN}" stroke-opacity="0.12" stroke-width="0.9"/>'
+        )
+    for y in (136, 150, 168):
+        horizon_lines.append(
+            f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="{PURPLE}" stroke-opacity="0.12" stroke-width="0.8"/>'
+        )
 
     left_cluster = (
         f'<g>'
-        f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-        f'  {draw_iso_box(-14, -10, 0, 26, 26, 40, 105, 124, "pink", with_shadow=True)}'
-        f'  {draw_iso_box(-14, -10, 40, 18, 18, 8, 105, 124, "glass")}'
-        f'  {draw_iso_box(22, 16, 0, 20, 20, 24, 105, 124, "purple", with_shadow=True)}'
+        f'  {draw_iso_box(0, 0, -8, 68, 68, 8, 108, 146, "dark", with_shadow=True)}'
+        f'  <g>'
+        f'    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+        f'    {draw_iso_box(-12, -10, 0, 26, 26, 44, 108, 146, "pink")}'
+        f'    {draw_iso_box(-12, -10, 44, 16, 16, 10, 108, 146, "glass")}'
+        f'    {draw_iso_box(18, 14, 0, 20, 20, 26, 108, 146, "purple")}'
+        f'  </g>'
         f'</g>'
     )
     right_cluster = (
         f'<g>'
-        f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.0s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
-        f'  {draw_iso_box(14, -10, 0, 26, 26, 40, 855, 124, "cyan", with_shadow=True)}'
-        f'  {draw_iso_box(14, -10, 40, 18, 18, 8, 855, 124, "glass")}'
-        f'  {draw_iso_box(-22, 16, 0, 20, 20, 24, 855, 124, "pink", with_shadow=True)}'
+        f'  {draw_iso_box(0, 0, -8, 68, 68, 8, 852, 146, "dark", with_shadow=True)}'
+        f'  <g>'
+        f'    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.0s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+        f'    {draw_iso_box(12, -10, 0, 26, 26, 44, 852, 146, "cyan")}'
+        f'    {draw_iso_box(12, -10, 44, 16, 16, 10, 852, 146, "glass")}'
+        f'    {draw_iso_box(-18, 14, 0, 20, 20, 26, 852, 146, "pink")}'
+        f'  </g>'
         f'</g>'
     )
 
     body = f"""
-  <ellipse cx="480" cy="95" rx="350" ry="70" fill="url(#pinkGlow)"/>
-  <path d="M 0,136 Q 240,110 480,128 T 960,120 L 960,175 L 0,175 Z" fill="{PINK_DEEP}" fill-opacity="0.16"/>
-  <path d="M 0,145 Q 240,124 480,140 T 960,132" fill="none" stroke="{PINK_MAIN}" stroke-opacity="0.48" stroke-width="1.5"/>
+  <ellipse cx="480" cy="95" rx="380" ry="78" fill="url(#pinkGlow)"/>
+  <ellipse cx="820" cy="115" rx="130" ry="60" fill="url(#cyanGlow)"/>
+  {''.join(horizon_lines)}
+
+  <!-- Aurora double wave -->
+  <path d="M 0,148 Q 240,118 480,142 T 960,130 L 960,195 L 0,195 Z" fill="{PINK_DEEP}" fill-opacity="0.14"/>
+  <path d="M 0,156 Q 240,130 480,150 T 960,138" fill="none" stroke="{PINK_MAIN}" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M 0,164 Q 260,142 500,160 T 960,148" fill="none" stroke="{CYAN}" stroke-opacity="0.35" stroke-width="1.2"/>
 
   {left_cluster}
   {right_cluster}
 
+  <!-- Top status pill -->
+  <rect x="315" y="24" width="330" height="24" rx="12" fill="#1C1028" stroke="{PINK_MAIN}" stroke-opacity="0.5"/>
+  <circle cx="332" cy="36" r="4" fill="{PINK_MAIN}" filter="url(#softGlow)">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="486" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="1.2">APPSEC · SECURE CODING · PENTESTING</text>
+
   <g text-anchor="middle">
-    <text x="480" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="{PINK_MAIN}" letter-spacing="2.5">APPSEC · SECURE CODING · PENTESTING</text>
-    <text x="480" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
-    <text x="480" y="124" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="{TEXT_MUTED}">Nguyễn Thị Phương Nhung · @pon0212 · Always learning, always securing</text>
+    <text x="480" y="92" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="url(#pinkText)">"Break to understand. Build to protect."</text>
+    <text x="480" y="122" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="{TEXT_PRIMARY}" fill-opacity="0.88">Nguyễn Thị Phương Nhung · @pon0212</text>
+    <text x="480" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="{TEXT_MUTED}">Thanks for stopping by! · Always learning, always securing</text>
   </g>
 </svg>
 """
