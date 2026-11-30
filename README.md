@@ -5,7 +5,6 @@
 </p>
 
 <p align="center">
-  <a href="https://pon0212.pages.dev/"><img src="https://img.shields.io/badge/Portfolio-pon0212.pages.dev-F472B6?style=for-the-badge&logo=firefox&logoColor=white" alt="Portfolio"></a>
   <a href="mailto:pnhung0212@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
   <a href="https://www.facebook.com/pnhung0212"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"></a>
   <a href="https://www.instagram.com/_ntphnhug_/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
@@ -25,7 +24,6 @@
 | **Role** | IT Student · Cybersecurity & Application Security Learner |
 | **Interests** | Application Security (AppSec) · Web Pentesting · Secure Coding |
 | **Goal** | Aspiring **AppSec Engineer** — building safer, more reliable systems |
-| **Portfolio** | [pon0212.pages.dev](https://pon0212.pages.dev/) |
 | **Reach me** | [pnhung0212@gmail.com](mailto:pnhung0212@gmail.com) |
 
 ---
@@ -70,8 +68,6 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 ---
 
 ## 🚀 Featured Projects
-
-> Full showcase available at **[pon0212.pages.dev](https://pon0212.pages.dev/)**
 
 | Project | Stack | Repository |
 |---|---|---|
