@@ -131,10 +131,10 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-## 🏗️ 3D City Builder
+## 📊 3D Commit Counter
 
 <p align="center">
-  <img width="100%" src="./assets/builder-3d.svg" alt="3D City Builder — Commit by Commit" />
+  <img width="100%" src="./assets/builder-3d.svg" alt="3D Live Commit Counter" />
 </p>
 
 <p align="center">
