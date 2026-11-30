@@ -62,11 +62,6 @@ I love exploring how web applications work, analyzing vulnerabilities, and learn
 
 <p align="center">
   <a href="https://github.com/pon0212">
-    <img src="https://github-readme-stats-eight-theta.vercel.app/api?username=pon0212&show_icons=true&bg_color=0D1117&title_color=F472B6&text_color=ffffff&icon_color=DB2777&border_color=0D1117&border_radius=10&count_private=true" alt="Stats" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/pon0212">
     <img src="https://streak-stats.demolab.com?user=pon0212&border_radius=10&background=0D1117&border=F472B6&ring=F472B6&fire=DB2777&currStreakLabel=F472B6&currStreakNum=ffffff&sideLabels=FBCFE8&sideNums=ffffff&dates=9CA3AF" alt="Streak"/>
   </a>
 </p>
