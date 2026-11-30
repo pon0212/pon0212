@@ -68,15 +68,23 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 </p>
 
 <p align="center">
-  <strong>Programming &amp; Development</strong><br/>
-  <img src="https://skillicons.dev/icons?i=c,cpp,cs,python,java,js,ts,html,css" alt="Languages" /><br/><br/>
+  <strong>Languages &amp; Frameworks</strong><br/>
+  <img src="https://skillicons.dev/icons?i=c,cpp,cs,python,java,js,ts,html,css,react,nodejs,tailwind&perline=6" alt="Languages &amp; Frameworks" /><br/><br/>
   <strong>Tools &amp; Environment</strong><br/>
-  <img src="https://skillicons.dev/icons?i=git,github,vscode,visualstudio,linux,mysql" alt="Tools" /><br/><br/>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode,visualstudio,linux,mysql,docker,postman&perline=8" alt="Tools &amp; Environment" /><br/><br/>
   <strong>Security Focus</strong><br/>
   <img src="https://img.shields.io/badge/OWASP%20Top%2010-F9A8D4?style=for-the-badge&logo=owasp&logoColor=white" />
   <img src="https://img.shields.io/badge/Burp%20Suite-F472B6?style=for-the-badge&logo=burpsuite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Kali%20Linux-DB2777?style=for-the-badge&logo=kalilinux&logoColor=white" />
+  <img src="https://img.shields.io/badge/Wireshark-A855F7?style=for-the-badge&logo=wireshark&logoColor=white" />
   <img src="https://img.shields.io/badge/Web%20Security-FBCFE8?style=for-the-badge&logo=securityscorecard&logoColor=1a1a1a" />
-  <img src="https://img.shields.io/badge/Secure%20Coding-DB2777?style=for-the-badge&logo=codeforces&logoColor=white" />
+  <img src="https://img.shields.io/badge/Secure%20Coding-BE185D?style=for-the-badge&logo=codeforces&logoColor=white" />
+</p>
+
+<p align="center">
+  <b>Languages:</b> C · C++ · C# · Python · Java · TypeScript · JavaScript · SQL<br/>
+  <b>Tools &amp; Infra:</b> Linux · Git · GitHub · MySQL · Docker · Postman · VS Code · Visual Studio<br/>
+  <b>Security:</b> OWASP Top 10 · Burp Suite · Kali Linux · Wireshark · Web Pentesting · Secure Coding
 </p>
 
 <p align="center">
@@ -126,6 +134,28 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 </p>
 
 <div align="center">
+  <img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=pon0212&theme=tokyo-night&hide_border=true&area=true&custom_title=Contribution%20Activity&color=F472B6&line=22D3EE&point=FBCFE8" alt="Contribution activity graph" />
+</div>
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
+
+## 🐍 Contribution Snake
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./dist/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./dist/github-contribution-grid-snake.svg">
+    <img alt="github contribution grid snake animation" src="./dist/github-contribution-grid-snake.svg">
+  </picture>
+</div>
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
+
+<div align="center">
   <blockquote>
     <em>"Never say all you know. And never believe all you hear." — PoN</em>
   </blockquote>
@@ -133,6 +163,20 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=4000&pause=1000&color=F472B6&center=true&vCenter=true&width=750&lines=%22Security+is+not+a+product,+but+a+process.%22;%22Talk+is+cheap.+Show+me+the+code...+securely.%22;%22Building+safer,+more+reliable+systems.%22" alt="Security Quotes" />
+</p>
+
+### 📫 Let's Connect!
+
+<p align="center">
+  <a href="mailto:pnhung0212@gmail.com">
+    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <a href="https://www.facebook.com/pnhung0212">
+    <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" />
+  </a>
+  <a href="https://www.instagram.com/_ntphnhug_/">
+    <img src="https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
+  </a>
 </p>
 
 <!-- FOOTER -->
