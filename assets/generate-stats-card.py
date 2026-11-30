@@ -157,7 +157,7 @@ def render_svg(stats: dict) -> str:
             f'</g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="GitHub 3D Stats for {stats['username']}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="GitHub 3D Stats for {stats['username']}">
   <defs>
     <linearGradient id="bgStats" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0D1117"/>

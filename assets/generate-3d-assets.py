@@ -98,7 +98,7 @@ def draw_iso_box(
 
 
 def svg_header(width: int, height: int, title: str, extra_defs: str = "") -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="{title}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{title}">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0D1117"/>
@@ -237,8 +237,8 @@ def generate_security_loop_3d() -> str:
     W, H = 960, 230
     stages = [
         ("CODE", "Build cleanly", 120, PINK_LIGHT, PINK_MAIN, PINK_DEEP, 0.0),
-        ("AUDIT", "Review & SAST", 295, "#D8B4FE", PURPLE, "#6B21A8", 0.4),
-        ("PENTEST", "Burp & OWASP", 480, "#A5F3FC", CYAN, "#0E7490", 0.8),
+        ("AUDIT", "Review &amp; SAST", 295, "#D8B4FE", PURPLE, "#6B21A8", 0.4),
+        ("PENTEST", "Burp &amp; OWASP", 480, "#A5F3FC", CYAN, "#0E7490", 0.8),
         ("PATCH", "Fix root cause", 665, "#F9A8D4", "#EC4899", "#BE185D", 1.2),
         ("HARDEN", "Ship securely", 840, PINK_LIGHT, PINK_MAIN, PINK_DEEP, 1.6),
     ]
