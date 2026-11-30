@@ -21,7 +21,7 @@
 
 ### 🌸 About Me
 
-<img align="right" src="https://media.giphy.com/media/ZQW9Wx6C4OX0mbzPvj/giphy.gif" width="250" alt="Cyber Security GIF"/>
+<img align="right" src="./assets/avatar.jpg" width="185" alt="Nguyễn Thị Phương Nhung"/>
 
 IT student, aiming to be an **AppSec Engineer**.
 
