@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" role="img" aria-label="Nguyễn Thị Phương Nhung — 3D Cyber Hero">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#13111C"/>
+      <stop offset="100%" stop-color="#1A1025"/>
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pinkText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBCFE8"/>
+      <stop offset="50%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+  <rect width="960" height="320" rx="16" fill="url(#bgGrad)" stroke="#2D1B36" stroke-width="1.2"/>
+
+  <ellipse cx="690" cy="180" rx="220" ry="120" fill="url(#pinkGlow)"/>
+  <circle cx="460" cy="55" r="2.2" fill="#FBCFE8" opacity="0.75"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.1s" repeatCount="indefinite"/></circle><circle cx="520" cy="95" r="1.8" fill="#22D3EE" opacity="0.75"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="4.0s" repeatCount="indefinite"/></circle><circle cx="845" cy="70" r="2.5" fill="#F472B6" opacity="0.75"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.5s" repeatCount="indefinite"/></circle><circle cx="870" cy="150" r="1.6" fill="#A855F7" opacity="0.75"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="4.4s" repeatCount="indefinite"/></circle><circle cx="500" cy="240" r="2.0" fill="#F472B6" opacity="0.75"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.8s" repeatCount="indefinite"/></circle><circle cx="830" cy="255" r="2.0" fill="#22D3EE" opacity="0.75"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.3s" repeatCount="indefinite"/></circle>
+
+  <!-- Left Typography -->
+  <g transform="translate(52, 68)">
+    <rect x="0" y="0" width="214" height="26" rx="13" fill="#1F122B" stroke="#F472B6" stroke-opacity="0.55"/>
+    <circle cx="16" cy="13" r="4.5" fill="#F472B6">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="28" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#FBCFE8" font-weight="600">APPSEC &amp; CYBERSECURITY</text>
+
+    <text x="0" y="72" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="33" font-weight="800" fill="#F8FAFC">Nguyễn Thị</text>
+    <text x="0" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="35" font-weight="800" fill="url(#pinkText)">Phương Nhung</text>
+
+    <text x="0" y="148" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" fill="#94A3B8">
+      IT Student · Application Security Enthusiast · @pon0212
+    </text>
+
+    <!-- Mini terminal prompt -->
+    <rect x="0" y="172" width="380" height="36" rx="8" fill="#0B0E14" stroke="#2D1B36"/>
+    <text x="14" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#F472B6">$ whoami</text>
+    <text x="84" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#F8FAFC">sec-learner &amp;&amp; future AppSec Engineer</text>
+  </g>
+
+  <!-- Right 3D Isometric Skyline -->
+  <g>
+    <line x1="690.0" y1="98.0" x2="496.01" y2="210.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="690.0" y1="98.0" x2="883.99" y2="210.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="714.25" y1="112.0" x2="520.26" y2="224.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="665.75" y1="112.0" x2="859.74" y2="224.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="738.5" y1="126.0" x2="544.51" y2="238.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="641.5" y1="126.0" x2="835.49" y2="238.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="762.75" y1="140.0" x2="568.76" y2="252.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="617.25" y1="140.0" x2="811.24" y2="252.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="786.99" y1="154.0" x2="593.01" y2="266.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="593.01" y1="154.0" x2="786.99" y2="266.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="811.24" y1="168.0" x2="617.25" y2="280.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="568.76" y1="168.0" x2="762.75" y2="280.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="835.49" y1="182.0" x2="641.5" y2="294.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="544.51" y1="182.0" x2="738.5" y2="294.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="859.74" y1="196.0" x2="665.75" y2="308.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="520.26" y1="196.0" x2="714.25" y2="308.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="883.99" y1="210.0" x2="690.0" y2="322.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/><line x1="496.01" y1="210.0" x2="690.0" y2="322.0" stroke="#F472B6" stroke-opacity="0.12" stroke-width="1"/>
+    <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.2s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="667.48,88.0 690.0,101.0 690.0,153.0 667.48,140.0" fill="#A855F7"/><polygon points="690.0,101.0 712.52,88.0 712.52,140.0 690.0,153.0" fill="#6B21A8"/><polygon points="690.0,75.0 712.52,88.0 690.0,101.0 667.48,88.0" fill="#D8B4FE"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="3.8s" begin="0.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="706.45,84.5 728.97,97.5 728.97,175.5 706.45,162.5" fill="#EC4899"/><polygon points="728.97,97.5 751.49,84.5 751.49,162.5 728.97,175.5" fill="#BE185D"/><polygon points="728.97,71.5 751.49,84.5 728.97,97.5 706.45,84.5" fill="#F9A8D4"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="4.0s" begin="0.3s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="628.51,94.5 651.03,107.5 651.03,175.5 628.51,162.5" fill="#EC4899"/><polygon points="651.03,107.5 673.55,94.5 673.55,162.5 651.03,175.5" fill="#BE185D"/><polygon points="651.03,81.5 673.55,94.5 651.03,107.5 628.51,94.5" fill="#F9A8D4"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="4.5s" begin="1.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="742.83,141.5 763.61,153.5 763.61,199.5 742.83,187.5" fill="#06B6D4"/><polygon points="763.61,153.5 784.4,141.5 784.4,187.5 763.61,199.5" fill="#0E7490"/><polygon points="763.61,129.5 784.4,141.5 763.61,153.5 742.83,141.5" fill="#A5F3FC"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,0" dur="3.6s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="660.56,78.0 690.0,95.0 690.0,207.0 660.56,190.0" fill="#F472B6"/><polygon points="690.0,95.0 719.44,78.0 719.44,190.0 690.0,207.0" fill="#DB2777"/><polygon points="690.0,61.0 719.44,78.0 690.0,95.0 660.56,78.0" fill="#FBCFE8"/></g><g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="674.41,54.0 690.0,63.0 690.0,75.0 674.41,66.0" fill="#FBCFE8"/><polygon points="690.0,63.0 705.59,54.0 705.59,66.0 690.0,75.0" fill="#F472B6"/><polygon points="690.0,45.0 705.59,54.0 690.0,63.0 674.41,54.0" fill="#FFFFFF"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="4.6s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="591.27,148.0 612.06,160.0 612.06,202.0 591.27,190.0" fill="#06B6D4"/><polygon points="612.06,160.0 632.84,148.0 632.84,190.0 612.06,202.0" fill="#0E7490"/><polygon points="612.06,136.0 632.84,148.0 612.06,160.0 591.27,148.0" fill="#A5F3FC"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.1s" begin="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="710.78,153.0 733.3,166.0 733.3,228.0 710.78,215.0" fill="#A855F7"/><polygon points="733.3,166.0 755.82,153.0 755.82,215.0 733.3,228.0" fill="#6B21A8"/><polygon points="733.3,140.0 755.82,153.0 733.3,166.0 710.78,153.0" fill="#D8B4FE"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.9s" begin="1.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="622.45,143.0 646.7,157.0 646.7,229.0 622.45,215.0" fill="#EC4899"/><polygon points="646.7,157.0 670.95,143.0 670.95,215.0 646.7,229.0" fill="#BE185D"/><polygon points="646.7,129.0 670.95,143.0 646.7,157.0 622.45,143.0" fill="#F9A8D4"/></g></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.3s" begin="0.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <g stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-linejoin="round"><polygon points="667.48,186.0 690.0,199.0 690.0,253.0 667.48,240.0" fill="#A855F7"/><polygon points="690.0,199.0 712.52,186.0 712.52,240.0 690.0,253.0" fill="#6B21A8"/><polygon points="690.0,173.0 712.52,186.0 690.0,199.0 667.48,186.0" fill="#D8B4FE"/></g></g>
+  </g>
+</svg>
