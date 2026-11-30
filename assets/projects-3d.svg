@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" role="img" aria-label="Featured Projects 3D Showcase">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090C12"/>
+      <stop offset="50%" stop-color="#110E1A"/>
+      <stop offset="100%" stop-color="#1A0F24"/>
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pinkText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="45%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <!-- 3D Face Shading Gradients -->
+    <linearGradient id="pinkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="55%" stop-color="#F9A8D4"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="pinkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#9D174D"/>
+    </linearGradient>
+    <linearGradient id="pinkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#500724"/>
+    </linearGradient>
+
+    <linearGradient id="purpleTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8FF"/>
+      <stop offset="60%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="purpleLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="purpleRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B21A8"/>
+      <stop offset="100%" stop-color="#3B0764"/>
+    </linearGradient>
+
+    <linearGradient id="cyanTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="60%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cyanLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="cyanRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#155E75"/>
+      <stop offset="100%" stop-color="#083344"/>
+    </linearGradient>
+
+    <linearGradient id="darkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2438"/>
+      <stop offset="100%" stop-color="#191524"/>
+    </linearGradient>
+    <linearGradient id="darkLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1626"/>
+      <stop offset="100%" stop-color="#0E0B14"/>
+    </linearGradient>
+    <linearGradient id="darkRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#120F1A"/>
+      <stop offset="100%" stop-color="#07050A"/>
+    </linearGradient>
+
+    <linearGradient id="glassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glassLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="glassRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+  <rect width="960" height="270" rx="18" fill="url(#bgGrad)" stroke="#3B1D4A" stroke-width="1.2"/>
+
+  <ellipse cx="480" cy="145" rx="390" ry="95" fill="url(#pinkGlow)"/>
+  <text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#FBCFE8" letter-spacing="2.2">FEATURED PROJECTS · 3D SHOWCASE</text>
+  <g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="142.52,114.56 183.67,138.32 157.48,153.44 116.33,129.68" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="118.82,116.0 156.93,138.0 156.93,148.0 118.82,126.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="156.93,138.0 181.18,124.0 181.18,134.0 156.93,148.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="143.07,102.0 181.18,124.0 156.93,138.0 118.82,116.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="124.02,110.0 156.93,129.0 156.93,135.0 124.02,116.0" fill="url(#pinkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="156.93,129.0 175.98,118.0 175.98,124.0 156.93,135.0" fill="url(#pinkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="143.07,99.0 175.98,118.0 156.93,129.0 124.02,110.0" fill="url(#pinkTop)" stroke="#FBCFE8" stroke-opacity="0.45" stroke-width="0.9"/></g>  <rect x="62" y="74" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="#F472B6" stroke-opacity="0.65" stroke-width="1.2"/>  <circle cx="78" cy="90" r="3.5" fill="#F472B6" filter="url(#softGlow)">    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="0.0s" repeatCount="indefinite"/>  </circle>  <text x="88" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">KoreaGameWeek2026</text>  <text x="88" y="109" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#F472B6">C#</text></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="362.52,114.56 403.67,138.32 377.48,153.44 336.33,129.68" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="338.82,116.0 376.93,138.0 376.93,148.0 338.82,126.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="376.93,138.0 401.18,124.0 401.18,134.0 376.93,148.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="363.07,102.0 401.18,124.0 376.93,138.0 338.82,116.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="344.02,110.0 376.93,129.0 376.93,135.0 344.02,116.0" fill="url(#purpleLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="376.93,129.0 395.98,118.0 395.98,124.0 376.93,135.0" fill="url(#purpleRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="363.07,99.0 395.98,118.0 376.93,129.0 344.02,110.0" fill="url(#purpleTop)" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="0.9"/></g>  <rect x="282" y="74" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.2"/>  <circle cx="298" cy="90" r="3.5" fill="#A855F7" filter="url(#softGlow)">    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="0.4s" repeatCount="indefinite"/>  </circle>  <text x="308" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">HUIT-DRL</text>  <text x="308" y="109" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#A855F7">TypeScript</text></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="582.52,114.56 623.67,138.32 597.48,153.44 556.33,129.68" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="558.82,116.0 596.93,138.0 596.93,148.0 558.82,126.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="596.93,138.0 621.18,124.0 621.18,134.0 596.93,148.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="583.07,102.0 621.18,124.0 596.93,138.0 558.82,116.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="564.02,110.0 596.93,129.0 596.93,135.0 564.02,116.0" fill="url(#cyanLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="596.93,129.0 615.98,118.0 615.98,124.0 596.93,135.0" fill="url(#cyanRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="583.07,99.0 615.98,118.0 596.93,129.0 564.02,110.0" fill="url(#cyanTop)" stroke="#A5F3FC" stroke-opacity="0.45" stroke-width="0.9"/></g>  <rect x="502" y="74" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.2"/>  <circle cx="518" cy="90" r="3.5" fill="#22D3EE" filter="url(#softGlow)">    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>  </circle>  <text x="528" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">V-Travel</text>  <text x="528" y="109" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#22D3EE">C#</text></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="802.52,114.56 843.67,138.32 817.48,153.44 776.33,129.68" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="778.82,116.0 816.93,138.0 816.93,148.0 778.82,126.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="816.93,138.0 841.18,124.0 841.18,134.0 816.93,148.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="803.07,102.0 841.18,124.0 816.93,138.0 778.82,116.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="784.02,110.0 816.93,129.0 816.93,135.0 784.02,116.0" fill="url(#pinkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="816.93,129.0 835.98,118.0 835.98,124.0 816.93,135.0" fill="url(#pinkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="803.07,99.0 835.98,118.0 816.93,129.0 784.02,110.0" fill="url(#pinkTop)" stroke="#FBCFE8" stroke-opacity="0.45" stroke-width="0.9"/></g>  <rect x="722" y="74" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="#F472B6" stroke-opacity="0.65" stroke-width="1.2"/>  <circle cx="738" cy="90" r="3.5" fill="#F472B6" filter="url(#softGlow)">    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="1.2s" repeatCount="indefinite"/>  </circle>  <text x="748" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">QLTour</text>  <text x="748" y="109" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#F472B6">Python</text></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="0.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="252.52,204.56 293.67,228.32 267.48,243.44 226.33,219.68" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="228.82,206.0 266.93,228.0 266.93,238.0 228.82,216.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="266.93,228.0 291.18,214.0 291.18,224.0 266.93,238.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="253.07,192.0 291.18,214.0 266.93,228.0 228.82,206.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="234.02,200.0 266.93,219.0 266.93,225.0 234.02,206.0" fill="url(#purpleLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="266.93,219.0 285.98,208.0 285.98,214.0 266.93,225.0" fill="url(#purpleRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="253.07,189.0 285.98,208.0 266.93,219.0 234.02,200.0" fill="url(#purpleTop)" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="0.9"/></g>  <rect x="172" y="164" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.2"/>  <circle cx="188" cy="180" r="3.5" fill="#A855F7" filter="url(#softGlow)">    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="0.6s" repeatCount="indefinite"/>  </circle>  <text x="198" y="184" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">DO_AN_CTDL-GT</text>  <text x="198" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#A855F7">C++</text></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="1.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="472.52,204.56 513.67,228.32 487.48,243.44 446.33,219.68" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="448.82,206.0 486.93,228.0 486.93,238.0 448.82,216.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="486.93,228.0 511.18,214.0 511.18,224.0 486.93,238.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="473.07,192.0 511.18,214.0 486.93,228.0 448.82,206.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="454.02,200.0 486.93,219.0 486.93,225.0 454.02,206.0" fill="url(#cyanLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="486.93,219.0 505.98,208.0 505.98,214.0 486.93,225.0" fill="url(#cyanRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="473.07,189.0 505.98,208.0 486.93,219.0 454.02,200.0" fill="url(#cyanTop)" stroke="#A5F3FC" stroke-opacity="0.45" stroke-width="0.9"/></g>  <rect x="392" y="164" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.2"/>  <circle cx="408" cy="180" r="3.5" fill="#22D3EE" filter="url(#softGlow)">    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="1.0s" repeatCount="indefinite"/>  </circle>  <text x="418" y="184" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">LTM</text>  <text x="418" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#22D3EE">C#</text></g><g>  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="1.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>  <polygon points="692.52,204.56 733.67,228.32 707.48,243.44 666.33,219.68" fill="#05070B" fill-opacity="0.55"/><g stroke-linejoin="round">  <polygon points="668.82,206.0 706.93,228.0 706.93,238.0 668.82,216.0" fill="url(#darkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="706.93,228.0 731.18,214.0 731.18,224.0 706.93,238.0" fill="url(#darkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="693.07,192.0 731.18,214.0 706.93,228.0 668.82,206.0" fill="url(#darkTop)" stroke="#F472B6" stroke-opacity="0.45" stroke-width="0.9"/></g><g stroke-linejoin="round">  <polygon points="674.02,200.0 706.93,219.0 706.93,225.0 674.02,206.0" fill="url(#pinkLeft)" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>  <polygon points="706.93,219.0 725.98,208.0 725.98,214.0 706.93,225.0" fill="url(#pinkRight)" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>  <polygon points="693.07,189.0 725.98,208.0 706.93,219.0 674.02,200.0" fill="url(#pinkTop)" stroke="#FBCFE8" stroke-opacity="0.45" stroke-width="0.9"/></g>  <rect x="612" y="164" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="#F472B6" stroke-opacity="0.65" stroke-width="1.2"/>  <circle cx="628" cy="180" r="3.5" fill="#F472B6" filter="url(#softGlow)">    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="1.4s" repeatCount="indefinite"/>  </circle>  <text x="638" y="184" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">IOT</text>  <text x="638" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#F472B6">C / Makefile</text></g>
+</svg>

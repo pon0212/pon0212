@@ -537,12 +537,54 @@ def generate_footer_3d() -> str:
     return svg_header(W, H, "pon0212 3D Footer") + body
 
 
+def generate_projects_3d() -> str:
+    """3D isometric project showcase wall featuring pon0212's repositories."""
+    W, H = 960, 270
+    projects = [
+        ("KoreaGameWeek2026", "C#", "pink", 150, 118, 0.0),
+        ("HUIT-DRL", "TypeScript", "purple", 370, 118, 0.4),
+        ("V-Travel", "C#", "cyan", 590, 118, 0.8),
+        ("QLTour", "Python", "pink", 810, 118, 1.2),
+        ("DO_AN_CTDL-GT", "C++", "purple", 260, 208, 0.6),
+        ("LTM", "C#", "cyan", 480, 208, 1.0),
+        ("IOT", "C / Makefile", "pink", 700, 208, 1.4),
+    ]
+
+    cards = []
+    for name, lang, scheme, cx, cy, delay in projects:
+        accent = PINK_MAIN if scheme == "pink" else (PURPLE if scheme == "purple" else CYAN)
+        # Isometric mini-platform + glowing screen card
+        pedestal = draw_iso_box(0, 0, 0, 44, 28, 10, cx, cy + 12, "dark", with_shadow=True)
+        top_cap = draw_iso_box(0, 0, 10, 38, 22, 6, cx, cy + 12, scheme)
+        cards.append(
+            f'<g>'
+            f'  <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.6s" begin="{delay}s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>'
+            f'  {pedestal}{top_cap}'
+            f'  <rect x="{cx - 88}" y="{cy - 44}" width="176" height="44" rx="10" fill="#111622" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.65" stroke-width="1.2"/>'
+            f'  <circle cx="{cx - 72}" cy="{cy - 28}" r="3.5" fill="{accent}" filter="url(#softGlow)">'
+            f'    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="{delay}s" repeatCount="indefinite"/>'
+            f'  </circle>'
+            f'  <text x="{cx - 62}" y="{cy - 24}" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="{TEXT_PRIMARY}">{name}</text>'
+            f'  <text x="{cx - 62}" y="{cy - 9}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="{accent}">{lang}</text>'
+            f'</g>'
+        )
+
+    body = f"""
+  <ellipse cx="480" cy="145" rx="390" ry="95" fill="url(#pinkGlow)"/>
+  <text x="480" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2.2">FEATURED PROJECTS · 3D SHOWCASE</text>
+  {''.join(cards)}
+</svg>
+"""
+    return svg_header(W, H, "Featured Projects 3D Showcase") + body
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     files = {
         "hero-3d.svg": generate_hero_3d(),
         "security-loop-3d.svg": generate_security_loop_3d(),
         "stack-orbit-3d.svg": generate_stack_orbit_3d(),
+        "projects-3d.svg": generate_projects_3d(),
         "footer-3d.svg": generate_footer_3d(),
     }
     for name, content in files.items():

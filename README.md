@@ -34,16 +34,24 @@
 
 ## 🌸 About Me
 
-Hi there! I'm **Nguyễn Thị Phương Nhung** (`@pon0212`), a passionate Tech Student focusing on **Cyber Security & Application Security**.
+<img align="right" src="https://media.giphy.com/media/ZQW9Wx6C4OX0mbzPvj/giphy.gif" width="250" alt="Cyber Security GIF"/>
 
-I love exploring how web applications work under the hood, analyzing vulnerabilities, and learning how to build safer software systems — from writing clean code to auditing and hardening it against real-world attacks.
+Hi there! I'm **Nguyễn Thị Phương Nhung** (`@pon0212`), an IT Student passionate about **Cybersecurity & Application Security**.
+
+I love exploring how web applications work under the hood, analyzing vulnerabilities, and learning how to build safer, more reliable software systems.
+
+- 🔐 **Focusing on:** OWASP Top 10, Web Application Security, and Secure Coding practices
+- 🛠️ **Building with:** C#, Python, TypeScript, C/C++, Java, and modern web stacks
+- 🧪 **Practicing:** Vulnerability analysis with Burp Suite & Linux security tooling
+- 🚀 **Goal:** Growing into a well-rounded **AppSec Engineer**
 
 <p align="left">
-  <img src="https://img.shields.io/badge/🎓_Role-Cyber_Security_Student-FCE7F3?style=for-the-badge&colorB=DB2777" />&nbsp;
-  <img src="https://img.shields.io/badge/🔐_Interests-AppSec_%7C_PenTesting-FCE7F3?style=for-the-badge&colorB=F472B6" />&nbsp;
-  <img src="https://img.shields.io/badge/🚀_Goal-AppSec_Engineer-FCE7F3?style=for-the-badge&colorB=DB2777" />&nbsp;
-  <img src="https://img.shields.io/badge/💡_Strengths-Problem_Solving-FCE7F3?style=for-the-badge&colorB=F472B6" />
+  <img src="https://img.shields.io/badge/🎓_Role-Cyber_Security_Student-FCE7F3?style=for-the-badge&colorB=DB2777" />&nbsp;&nbsp;<img src="https://img.shields.io/badge/🔐_Interests-AppSec_%7C_PenTesting-FCE7F3?style=for-the-badge&colorB=F472B6" />
+  <br/>
+  <img src="https://img.shields.io/badge/🚀_Goal-AppSec_Engineer-FCE7F3?style=for-the-badge&colorB=DB2777" />&nbsp;&nbsp;<img src="https://img.shields.io/badge/💡_Strengths-Problem_Solving-FCE7F3?style=for-the-badge&colorB=F472B6" />
 </p>
+
+<br clear="right"/>
 
 <p align="center">
   <img width="100%" src="./assets/security-loop-3d.svg" alt="Secure Software Lifecycle — 3D Loop" />
@@ -77,15 +85,19 @@ I love exploring how web applications work under the hood, analyzing vulnerabili
 
 ## 🚀 Featured Projects
 
-| Project | Stack | Repository |
-|---|---|---|
-| **KoreaGameWeek2026** | `C#` | [pon0212/KoreaGameWeek2026](https://github.com/pon0212/KoreaGameWeek2026) |
-| **HUIT-DRL** | `TypeScript` | [pon0212/HUIT-DRL](https://github.com/pon0212/HUIT-DRL) |
-| **V-Travel** | `C#` | [pon0212/V-Travel](https://github.com/pon0212/V-Travel) |
-| **QLTour** | `Python` | [pon0212/QLTour](https://github.com/pon0212/QLTour) |
-| **DO_AN_CTDL-GT** | `C++` | [pon0212/DO_AN_CTDL-GT](https://github.com/pon0212/DO_AN_CTDL-GT) |
-| **LTM** | `C#` | [pon0212/LTM](https://github.com/pon0212/LTM) |
-| **IOT** | `C / Makefile` | [pon0212/IOT](https://github.com/pon0212/IOT) |
+<p align="center">
+  <img width="100%" src="./assets/projects-3d.svg" alt="Featured Projects — 3D Showcase" />
+</p>
+
+| Project | Description | Tech Stack | Source |
+| :--- | :--- | :--- | :--- |
+| 🎮 **KoreaGameWeek2026** | Game & event application built for Korea Game Week 2026 | `C#` | [Repo ↗](https://github.com/pon0212/KoreaGameWeek2026) |
+| 🎓 **HUIT-DRL** | Student training-point (Điểm rèn luyện) management system for HUIT | `TypeScript` | [Repo ↗](https://github.com/pon0212/HUIT-DRL) |
+| ✈️ **V-Travel** | Travel & tour booking management application | `C#` | [Repo ↗](https://github.com/pon0212/V-Travel) |
+| 🗺️ **QLTour** | Tour management & scheduling system | `Python` | [Repo ↗](https://github.com/pon0212/QLTour) |
+| 🧩 **DO_AN_CTDL-GT** | Data Structures & Algorithms course project | `C++` | [Repo ↗](https://github.com/pon0212/DO_AN_CTDL-GT) |
+| 🌐 **LTM** | Network Programming (Lập trình mạng) lab & project | `C#` | [Repo ↗](https://github.com/pon0212/LTM) |
+| 🔌 **IOT** | Embedded / Internet of Things hardware & firmware project | `C` · `Makefile` | [Repo ↗](https://github.com/pon0212/IOT) |
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
