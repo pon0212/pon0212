@@ -1,0 +1,36 @@
+name: Update profile images
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to a commit SHA because this job can write to the repo.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Generate commit counter and lantern night
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 assets/generate-stats-card.py "$GITHUB_REPOSITORY_OWNER"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/builder-3d.svg assets/contrib-lanterns.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update profile images"
+            git pull --rebase --autostash
+            git push
+          fi
