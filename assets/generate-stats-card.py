@@ -249,35 +249,42 @@ def render_svg(stats: dict) -> str:
 """
 
 
-def fetch_commit_timeline(username: str) -> tuple[int, list[tuple[str, int]]]:
-    """Fetch total commit count and last 7 active commit dates."""
-    url = f"https://api.github.com/search/commits?q=author:{username}&sort=author-date&order=desc&per_page=100"
-    data = github_get(url)
-    total_commits = int(data.get("total_count", 0))
+def fetch_commit_timeline(username: str, num_days: int = 14) -> tuple[int, list[tuple[str, int]]]:
+    """Fetch total commit count and last `num_days` active commit dates."""
     day_counts: Counter[str] = Counter()
-    for item in data.get("items", []):
-        dt = item.get("commit", {}).get("author", {}).get("date", "")
-        if len(dt) >= 10:
-            day_counts[dt[:10]] += 1
-    # Take the 7 most recent active days, sorted chronologically
-    recent_days = sorted(day_counts.items(), key=lambda kv: kv[0], reverse=True)[:7]
+    total_commits = 0
+    for page in (1, 2):
+        url = f"https://api.github.com/search/commits?q=author:{username}&sort=author-date&order=desc&per_page=100&page={page}"
+        data = github_get(url)
+        if page == 1:
+            total_commits = int(data.get("total_count", 0))
+        items = data.get("items", [])
+        for item in items:
+            dt = item.get("commit", {}).get("author", {}).get("date", "")
+            if len(dt) >= 10:
+                day_counts[dt[:10]] += 1
+        if len(items) < 100:
+            break
+
+    recent_days = sorted(day_counts.items(), key=lambda kv: kv[0], reverse=True)[:num_days]
     recent_days.sort(key=lambda kv: kv[0])
-    formatted = [(d[5:], c) for d, c in recent_days]  # MM-DD
+    formatted = [(d[5:].replace("-", "/"), c) for d, c in recent_days]  # MM/DD
     return total_commits, formatted
 
 
 def render_commit_counter_svg(username: str, total_commits: int, days: list[tuple[str, int]]) -> str:
-    """Render an animated 3D isometric live commit counter & skyline."""
-    W, H = 960, 290
-    dur = 8.4
+    """Render an animated 3D isometric live commit counter & skyline across many days."""
+    W, H = 960, 295
+    dur = 10.5
     if not days:
-        days = [("11-24", 4), ("11-25", 9), ("11-26", 12), ("11-27", 7), ("11-28", 15), ("11-29", 18), ("11-30", 22)]
+        days = [(f"11/{d:02d}", (d * 3) % 14 + 2) for d in range(17, 31)]
     max_c = max(c for _, c in days) or 1
 
-    # Position up to 7 towers evenly
     n = len(days)
-    start_x = 132 if n == 7 else 160
-    step_x = (828 - start_x) / max(1, n - 1)
+    start_x = 94
+    end_x = 866
+    step_x = (end_x - start_x) / max(1, n - 1)
+    compact = n > 9
 
     palettes = [
         ("#D8B4FE", "#A855F7", "#6B21A8", "#C084FC"),
@@ -294,8 +301,8 @@ def render_commit_counter_svg(username: str, total_commits: int, days: list[tupl
     running_sum = 0
     for idx, (day_label, count) in enumerate(days):
         cx = round(start_x + idx * step_x, 1)
-        cy = 166
-        bar_h = max(28.0, round((count / max_c) * 86.0, 1))
+        cy = 172
+        bar_h = max(24.0, round((count / max_c) * 86.0, 1))
         top_c, left_c, right_c, accent = palettes[idx % len(palettes)]
 
         grad_defs.append(
@@ -307,16 +314,15 @@ def render_commit_counter_svg(username: str, total_commits: int, days: list[tupl
             f'<stop offset="0%" stop-color="{right_c}"/><stop offset="100%" stop-color="#090C12"/></linearGradient>'
         )
 
-        # Isometric dark plot
-        plots_svg.append(draw_iso_platform(0, 0, 52, 52, 6, cx, cy))
+        plot_size = 34 if compact else 50
+        plots_svg.append(draw_iso_platform(0, 0, plot_size, plot_size, 5, cx, cy))
 
-        trigger = 0.08 + (idx / max(1, n - 1)) * 0.78
-        t0 = max(0.01, trigger - 0.06)
-        t1 = min(0.94, trigger + 0.06)
-        key_times = f"0; {t0:.2f}; {t1:.2f}; 0.94; 1"
+        trigger = 0.06 + (idx / max(1, n - 1)) * 0.82
+        t0 = max(0.01, trigger - 0.04)
+        t1 = min(0.94, trigger + 0.04)
+        key_times = f"0; {t0:.3f}; {t1:.3f}; 0.95; 1"
 
-        # 3D tower using custom gradient ids
-        hw, hd = 17.0, 17.0
+        hw = hd = 11.5 if compact else 16.5
         pt0 = iso_project(-hw, -hd, bar_h, cx, cy)
         pt1 = iso_project(hw, -hd, bar_h, cx, cy)
         pt2 = iso_project(hw, hd, bar_h, cx, cy)
@@ -325,61 +331,61 @@ def render_commit_counter_svg(username: str, total_commits: int, days: list[tupl
         pb2 = iso_project(hw, hd, 0, cx, cy)
         pb3 = iso_project(-hw, hd, 0, cx, cy)
 
-        # Floating commit count badge above tower
-        badge_pt = iso_project(0, 0, bar_h + 22, cx, cy)
+        badge_pt = iso_project(0, 0, bar_h + 18, cx, cy)
+        bw = 32 if compact else 40
         towers_svg.append(
             f'<g>'
             f'  <animate attributeName="opacity" values="0.16; 0.16; 1; 1; 0.16" keyTimes="{key_times}" dur="{dur}s" repeatCount="indefinite"/>'
-            f'  <animateTransform attributeName="transform" type="translate" values="0,24; 0,24; 0,0; 0,0; 0,24" keyTimes="{key_times}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'  <animateTransform attributeName="transform" type="translate" values="0,22; 0,22; 0,0; 0,0; 0,22" keyTimes="{key_times}" dur="{dur}s" repeatCount="indefinite"/>'
             f'  <g stroke-linejoin="round">'
             f'    <polygon points="{pts([pt3, pt2, pb2, pb3])}" fill="url(#cLeft{idx})" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>'
             f'    <polygon points="{pts([pt2, pt1, pb1, pb2])}" fill="url(#cRight{idx})" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/>'
-            f'    <polygon points="{pts([pt0, pt1, pt2, pt3])}" fill="url(#cTop{idx})" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>'
+            f'    <polygon points="{pts([pt0, pt1, pt2, pt3])}" fill="url(#cTop{idx})" stroke="rgba(255,255,255,0.5)" stroke-width="0.85"/>'
             f'  </g>'
-            f'  <rect x="{badge_pt[0] - 20}" y="{badge_pt[1] - 12}" width="40" height="18" rx="9" fill="#121624" stroke="{accent}" stroke-width="1"/>'
-            f'  <text x="{badge_pt[0]}" y="{badge_pt[1]}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="{top_c}">+{count}</text>'
+            f'  <rect x="{badge_pt[0] - bw / 2}" y="{badge_pt[1] - 11}" width="{bw}" height="16" rx="8" fill="#121624" stroke="{accent}" stroke-width="0.9"/>'
+            f'  <text x="{badge_pt[0]}" y="{badge_pt[1]}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="{top_c}">+{count}</text>'
             f'</g>'
         )
 
+        lbl_size = "9.5" if compact else "11"
+        sub_txt = f"{count}c" if compact else f"{count} commits"
         labels_svg.append(
             f'<g>'
             f'  <animate attributeName="opacity" values="0.35; 0.35; 1; 1; 0.35" keyTimes="{key_times}" dur="{dur}s" repeatCount="indefinite"/>'
-            f'  <text x="{cx}" y="212" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="{accent}">{day_label}</text>'
-            f'  <text x="{cx}" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="{TEXT_MUTED}">{count} commits</text>'
+            f'  <text x="{cx}" y="212" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="{lbl_size}" font-weight="700" fill="{accent}">{day_label}</text>'
+            f'  <text x="{cx}" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="{TEXT_MUTED}">{sub_txt}</text>'
             f'</g>'
         )
 
-        # Running counter step in top-right badge
         running_sum += count
-        next_t = min(0.95, trigger + (0.78 / max(1, n - 1)))
+        next_t = min(0.95, trigger + (0.82 / max(1, n - 1)))
         if idx == n - 1:
-            # Final step shows total public commits
             counter_steps_svg.append(
                 f'<text x="900" y="47" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" fill="{PINK_LIGHT}" opacity="0">'
                 f'  TOTAL: {total_commits} COMMITS'
-                f'  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{t0:.2f};{t1:.2f};0.95;1" dur="{dur}s" repeatCount="indefinite"/>'
+                f'  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{t0:.3f};{t1:.3f};0.95;1" dur="{dur}s" repeatCount="indefinite"/>'
                 f'</text>'
             )
         else:
             counter_steps_svg.append(
                 f'<text x="900" y="47" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" fill="{CYAN}" opacity="0">'
                 f'  RECENT: +{running_sum}'
-                f'  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{t0:.2f};{t1:.2f};{next_t - 0.01:.2f};{next_t:.2f};1" dur="{dur}s" repeatCount="indefinite"/>'
+                f'  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{t0:.3f};{t1:.3f};{max(t1 + 0.001, next_t - 0.005):.3f};{next_t:.3f};1" dur="{dur}s" repeatCount="indefinite"/>'
                 f'</text>'
             )
 
     slider_svg = f"""
   <g>
-    <animateTransform attributeName="transform" type="translate" values="88,0; 872,0; 88,0" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
-    <line x1="0" y1="68" x2="0" y2="194" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.85"/>
+    <animateTransform attributeName="transform" type="translate" values="68,0; 892,0; 68,0" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
+    <line x1="0" y1="68" x2="0" y2="196" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.85"/>
     <rect x="-8" y="62" width="16" height="8" rx="4" fill="{PINK_LIGHT}"/>
   </g>
-  <rect x="88" y="248" width="784" height="8" rx="4" fill="#181D2B" stroke="#3B1D4A" stroke-width="1"/>
-  <rect x="88" y="248" width="0" height="8" rx="4" fill="url(#commitBarGrad)">
-    <animate attributeName="width" values="0; 784; 0" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
+  <rect x="68" y="250" width="824" height="8" rx="4" fill="#181D2B" stroke="#3B1D4A" stroke-width="1"/>
+  <rect x="68" y="250" width="0" height="8" rx="4" fill="url(#commitBarGrad)">
+    <animate attributeName="width" values="0; 824; 0" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
   </rect>
-  <circle cx="88" cy="252" r="7" fill="{PINK_LIGHT}" stroke="{PINK_DEEP}" stroke-width="2">
-    <animate attributeName="cx" values="88; 872; 88" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
+  <circle cx="68" cy="254" r="7" fill="{PINK_LIGHT}" stroke="{PINK_DEEP}" stroke-width="2">
+    <animate attributeName="cx" values="68; 892; 68" keyTimes="0; 0.92; 1" dur="{dur}s" repeatCount="indefinite"/>
   </circle>
 """
 
@@ -404,7 +410,7 @@ def render_commit_counter_svg(username: str, total_commits: int, days: list[tupl
   <ellipse cx="480" cy="155" rx="410" ry="90" fill="url(#pinkGlowCommits)"/>
 
   <text x="46" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="{PINK_LIGHT}" letter-spacing="2">3D COMMIT COUNTER · @{html.escape(username.upper())}</text>
-  <text x="46" y="63" font-family="system-ui, sans-serif" font-size="11.5" fill="{TEXT_MUTED}">Recent active days &amp; live commit accumulation</text>
+  <text x="46" y="63" font-family="system-ui, sans-serif" font-size="11.5" fill="{TEXT_MUTED}">Last {n} active days &amp; live commit accumulation</text>
 
   <rect x="708" y="25" width="206" height="32" rx="16" fill="#131824" stroke="{PINK_MAIN}" stroke-opacity="0.5"/>
   {''.join(counter_steps_svg)}
