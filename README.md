@@ -102,10 +102,10 @@
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
 </p>
 
-### 🧊 3D Contribution Graph
+### 🐍 Contribution Graph
 
 <div align="center">
-  <img src="./assets/contrib-lanterns.svg" alt="Lantern night: each lantern is one active day" width="100%" />
+  <img src="./assets/github-contribution-grid-snake.svg" alt="Contribution Snake" width="100%" />
 </div>
 
 <p align="center">
