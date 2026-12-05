@@ -2,8 +2,11 @@ name: GitHub Streak Keeper
 
 on:
   schedule:
-    # Runs daily at 08:15 AM (UTC+7 / Vietnam time)
-    - cron: "15 1 * * *"
+    # Three chances per UTC day, because GitHub can start scheduled runs hours late.
+    # In Vietnam time: 07:17, 13:43, 19:29
+    - cron: "17 0 * * *"
+    - cron: "43 6 * * *"
+    - cron: "29 12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,6 +21,11 @@ jobs:
 
       - name: Update streak heartbeat
         run: |
+          # At most one heartbeat commit per UTC day
+          if grep -qs "$(date -u '+%Y-%m-%d')" .github/streak-heartbeat.txt; then
+            echo "Heartbeat already recorded today"
+            exit 0
+          fi
           mkdir -p .github
           echo "Last heartbeat (UTC): $(date -u '+%Y-%m-%d %H:%M:%S')" > .github/streak-heartbeat.txt
 
